@@ -317,7 +317,7 @@
 
     $('q-meta').innerHTML =
       '<span class="tag tag--sky">' + esc(chapterName(q.ch)) + '</span>' +
-      '<span class="tag">Q' + esc(q.n) + '</span>' +
+      '<span class="tag">Q' + esc(q.pos != null ? q.pos + 1 : q.n) + '</span>' +
       '<span class="tag tag--' + (q.d === 'hard' ? 'danger' : q.d === 'easy' ? 'success' : 'accent') + '">' +
         esc(q.d.charAt(0).toUpperCase() + q.d.slice(1)) + '</span>' +
       (q.ty ? '<span class="tag">' + esc(q.ty.replace(/^Type \d+ · /, '')) + '</span>' : '');
@@ -377,8 +377,10 @@
     flagBtn.textContent = flagged ? '⚑ Flagged' : '⚑ Flag for review';
 
     var st = readState();
-    var bmKey = q.ch + ':' + q.n;
-    var bookmarked = st.bookmarks.some(function (b) { return b.ch === q.ch && b.n === q.n; });
+    var bmKey = q.ch + ':' + (q.pos != null ? q.pos : q.n);
+    var bookmarked = st.bookmarks.some(function (b) {
+      return b.ch === q.ch && (b.pos != null ? b.pos : b.n) === (q.pos != null ? q.pos : q.n);
+    });
     var bmBtn = $('bookmark-btn');
     bmBtn.classList.toggle('is-bm-on', bookmarked);
     bmBtn.setAttribute('aria-pressed', String(bookmarked));
@@ -642,7 +644,7 @@
           '<article class="card review-card is-' + rec.outcome + '">' +
             '<div class="q-meta-row">' + badge +
               '<span class="tag tag--sky">' + esc(chapterName(q.ch)) + '</span>' +
-              '<span class="tag">Q' + esc(q.n) + '</span>' +
+              '<span class="tag">Q' + esc(q.pos != null ? q.pos + 1 : q.n) + '</span>' +
               '<span class="tag tag--' + (q.d === 'hard' ? 'danger' : q.d === 'easy' ? 'success' : 'accent') + '">' +
                 esc(q.d.charAt(0).toUpperCase() + q.d.slice(1)) + '</span>' +
             '</div>' +
@@ -877,10 +879,12 @@
       if (!q) return;
       var st = readState();
       var at = -1;
+      var ref = q.pos != null ? q.pos : q.n;
       for (var k = 0; k < st.bookmarks.length; k++) {
-        if (st.bookmarks[k].ch === q.ch && st.bookmarks[k].n === q.n) { at = k; break; }
+        var b = st.bookmarks[k];
+        if (b.ch === q.ch && (b.pos != null ? b.pos : b.n) === ref) { at = k; break; }
       }
-      if (at === -1) st.bookmarks.unshift({ ch: q.ch, n: q.n });
+      if (at === -1) st.bookmarks.unshift({ ch: q.ch, pos: ref });
       else st.bookmarks.splice(at, 1);
       writeState(st);
       paintQuestion(q);

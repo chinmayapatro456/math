@@ -37,8 +37,9 @@ def parse(path):
 
     def close():
         if question is not None:
-            question['stem'] = tidy(question.pop('_stem'))
-            question['sol'] = tidy(question.pop('_sol'))
+            question['stem'] = cleanup(tidy(question.pop('_stem')))
+            question['sol'] = cleanup(tidy(question.pop('_sol')))
+            question['opts'] = [cleanup(o) for o in question['opts']]
             questions.append(question)
 
     with open(path, encoding='utf-8') as fh:
@@ -109,6 +110,60 @@ def tidy(lines):
     return re.sub(r'\n{3,}', '\n\n', text).strip()
 
 
+# The source was converted out of a PDF, and a few hundred questions kept
+# fragments of the original LaTeX: a "\ " that should be a line break, a
+# "\_\_\_" that should be blanks, an "endarray" left behind, an "emptyset" or
+# an "overleftrightarrow" with its backslash eaten. These rewrites only match
+# those fragments, so ordinary prose is never touched.
+LATEX_FIXES = [
+    (r'\s*\\\s*end\s*\{?\s*(?:array|aligned|arrayl|align)\s*\}?', '\n'),
+    (r'\\begin\s*\{?\s*[a-zA-Z]*\s*\}?', ''),
+    (r'\\\|', ', '),
+    (r'\\_', '_'),
+    (r'\\%', '%'),
+    (r'\\\$', '$'),
+    (r'\\[,;:!]', ' '),
+    (r'\\\s', '\n'),
+    (r'\\', ''),
+]
+
+# Tokens whose leading backslash was already lost by the converter.
+BARE_TOKENS = [
+    (r'\boverleftrightarrow', ''),
+    (r'\boverrightarrow', '\u2192'),
+    (r'\brightleftharpoons', '\u21cc'),
+    (r'\bleftrightarrow', '\u2194'),
+    (r'\bemptyset', '\u2205'),
+    (r'\b(?:begin|end)(?:arrayl|array|aligned|align)', ''),
+    # "2100endarray": the token glued to the end of the last line
+    (r'(?<=[0-9)\]])\s*(?:endarray|endaligned|endarrayl|endalign)', ''),
+    (r'\b(?:mathbf|mathrm|mathit|text|displaystyle)\s*', ''),
+]
+
+LATEX_TRIGGER = re.compile(
+    r'\\|overleft|overrightarrow|leftrightarrow|emptyset|mathbf|mathrm'
+    r'|beginarray|endarray|beginaligned|endaligned')
+
+
+def cleanup(text):
+    """Repair the handful of questions that still carry LaTeX debris."""
+    if not LATEX_TRIGGER.search(text):
+        return text
+
+    for pattern, replacement in LATEX_FIXES:
+        text = re.sub(pattern, replacement, text)
+    for pattern, replacement in BARE_TOKENS:
+        text = re.sub(pattern, replacement, text)
+
+    # A stray "&" is the alignment marker of a matrix that is no longer one
+    text = re.sub(r'(?m)^\s*&', '', text)
+    # A lone leading pipe is a table rule the converter dropped, not a table
+    text = '\n'.join(
+        line.lstrip()[1:] if line.lstrip().startswith('|') and line.count('|') == 1 else line
+        for line in text.split('\n'))
+    return re.sub(r'\n{3,}', '\n\n', text).strip()
+
+
 def write_json(path, obj):
     with open(path, 'w', encoding='utf-8') as fh:
         json.dump(obj, fh, ensure_ascii=False, separators=(',', ':'))
@@ -136,9 +191,10 @@ def main():
         for k in range(0, len(qs), CHUNK):
             part = qs[k:k + CHUNK]
             name = 'c%d-%d.json' % (c['num'], k // CHUNK + 1)
-            records = [{'id': 'c%d-%d' % (c['num'], x['n']), 'ch': c['num'], 'n': x['n'], 'd': x['d'],
-                        'src': x['src'], 'ty': x['ty'], 'q': x['stem'], 'o': x['opts'],
-                        'a': x['ans'], 's': x['sol']} for x in part]
+            records = [{'id': 'c%d-%d' % (c['num'], k + i + 1), 'ch': c['num'], 'pos': k + i,
+                        'n': x['n'], 'd': x['d'], 'src': x['src'], 'ty': x['ty'],
+                        'q': x['stem'], 'o': x['opts'], 'a': x['ans'], 's': x['sol']}
+                       for i, x in enumerate(part)]
             write_json(os.path.join(root, 'data', 'q', name), records)
             chunks.append('q/' + name)
 
@@ -172,7 +228,8 @@ def main():
                 picks += rnd.sample(by_chapter[c['num']], min(n, len(by_chapter[c['num']])))
         rnd.shuffle(picks)
 
-        records = [{'id': 'c%d-%d' % (x['ch'], x['n']), 'ch': x['ch'], 'pos': position[(x['ch'], x['n'])],
+        records = [{'id': 'c%d-%d' % (x['ch'], position[(x['ch'], x['n'])] + 1), 'ch': x['ch'],
+                    'pos': position[(x['ch'], x['n'])],
                     'n': x['n'], 'd': x['d'], 'src': x['src'], 'ty': x['ty'], 'q': x['stem'],
                     'o': x['opts'], 'a': x['ans'], 's': x['sol']} for x in picks]
         write_json(os.path.join(root, 'data', 'mocks', 'mock-%d.json' % p),

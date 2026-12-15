@@ -125,7 +125,14 @@
         para.push(inline(lines[i].trim()));
         i++;
       }
-      if (para.length) out.push('<p>' + para.join('<br>') + '</p>');
+      if (para.length) {
+        out.push('<p>' + para.join('<br>') + '</p>');
+      } else {
+        /* A line that no branch claimed — a lone table pipe, say. Print it as
+           text and move on, or the outer loop would never advance. */
+        out.push('<p>' + inline(lines[i].replace(/^\s*\|\s*/, '')) + '</p>');
+        i++;
+      }
     }
 
     return out.join('');

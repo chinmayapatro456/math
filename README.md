@@ -94,7 +94,8 @@ cached in memory for the rest of the visit.
 {
   "id": "c5-42",
   "ch": 5,
-  "n": 42,
+  "pos": 41,
+  "n": 3847,
   "d": "medium",
   "src": "RRB ALP & Tech (Technician) 2026 CBT-1 (06 Mar 2026, Shift 1)",
   "ty": "Type 7 · Successive Discount",
@@ -105,8 +106,14 @@ cached in memory for the rest of the visit.
 }
 ```
 
-`a` is the zero-based index of the correct option. `q` and `s` are Markdown: bold, italics,
-lists, tables and images all render.
+`a` is the zero-based index of the correct option. `pos` is the question's position inside
+its chapter (0-based, contiguous) and is what the site shows as the question number; `n` is
+the source file's own running number, kept for traceability. `q` and `s` are Markdown: bold,
+italics, lists, tables and images all render.
+
+About 80 questions arrived from the source with fragments of LaTeX still in them — a `\ `
+where a line break belonged, an `endarray` left behind, an `emptyset`. The build script
+repairs those on the way in; ordinary prose is never rewritten.
 
 ## Rebuilding the bank
 

@@ -229,6 +229,18 @@
   color: var(--ink-secondary);
 }
 
+/* A stray "####" in the source should not shout louder than the question */
+.q-solution-body .md h3,
+.q-solution-body .md h4,
+.review-solution .md h3,
+.review-solution .md h4 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
 /* Loading skeleton — the chunk for this question is still on the wire */
 .q-skeleton {
   display: flex;
