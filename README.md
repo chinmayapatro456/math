@@ -1,8 +1,15 @@
 # CSAT Maths — Practice
 
 A fast, distraction-free website for practising the mathematics and data-interpretation
-half of the UPSC CSAT (Paper II): **51,018 worked questions with full solutions across 20
-chapters**, taken as chapter drills, mixed sets, or a timed 80-question mock.
+half of the UPSC CSAT (Paper II). Three pages, one design:
+
+- **Practice (`/`)** — **51,018 worked questions with full solutions across 20 chapters**,
+  taken as chapter drills, mixed sets, or a timed 80-question mock.
+- **Formulas (`/formulas/`)** — 91 quantitative-aptitude formulas across 14 topics, each
+  with a worked example, searchable and printable.
+- **Model questions (`/model-questions/`)** — a second, separate bank: **27,640 mathematics
+  questions from SSC and RRB papers** in 16 chapters, drilled chapter by chapter or across
+  the chapters you tick, with the key folded away and the source's working on demand.
 
 Built as a static site — plain HTML, CSS and JavaScript, no build step, no framework, no
 dependencies — so it runs from GitHub Pages and keeps working on a slow connection.
@@ -146,22 +153,45 @@ hosting.
 ## Layout
 
 ```
-index.html                 the whole app: lobby, quiz and results views
+index.html                 the practice app: lobby, quiz and results views
+formulas/index.html        the formula sheet
+model-questions/index.html the 27,640-question drill
 assets/css/                tokens, base, quiz components, site-specific styles
+assets/css/formulas.css    the sheet's own shapes (search bar, topic cards)
+assets/css/model.css       the model-questions page (chapter chips, folded solution)
 assets/fonts/              self-hosted Newsreader and Inter (SIL OFL 1.1)
 assets/js/app.js           the practice engine
+assets/js/formulas.js      renders and filters the formula sheet
+assets/js/model.js         the model-questions engine (chapter loader, scoring)
 assets/js/md.js            the Markdown renderer for stems and solutions
 assets/js/theme.js         light/dark switch
 assets/js/nav.js           mobile drawer and shared UI
 assets/js/motion.js        scroll reveal, counters, emblem draw-in
-data/                      the question bank, as above
-tools/build_bank.py        regenerates the bank from the source Markdown
+data/                      the practice bank, as above
+data/math-data.js          window.MATH_DATA — 14 topics, 91 formulas, one example each
+data/model-math-index.js   window.MODEL_MATH_INDEX — the 16-chapter index and counts
+data/model-math/ch*.js     window.MODEL_MATH_CH01 … CH16 — one chapter per file, on demand
+tools/build_bank.py        regenerates the practice bank from the source Markdown
 ```
+
+## The model-questions bank
+
+Separate from the practice bank and loaded differently: `data/model-math-index.js` carries
+the 16 chapter names and counts (no questions), and each `data/model-math/ch*.js` is one
+chapter (171 KB to 3.5 MB) fetched only when a set needs it. A chapter drill loads one file;
+a mixed set loads only the chapters ticked. Wrong answers and bookmarks are stored as
+`"ch01-123"` refs, so retrying them fetches only the chapters they live in.
+
+Questions carry `n`, `ref`, `exam`, `when`, `level`, `stem`, `options[4]`, `answer` (a–d),
+`answerText`, `solution` and `images` (source URLs). About 2,360 of them were printed with a
+diagram, and those figures are hotlinked from the source's CDN — the only third-party
+requests on the site, made only by the questions that carry one.
 
 ## Credits
 
-Question bank: Rocket Math practice set (51,018 questions, 20 chapters), with worked
-solutions. Typefaces: Newsreader and Inter, SIL Open Font License 1.1.
+Practice bank: Rocket Math practice set (51,018 questions, 20 chapters), with worked
+solutions. Model questions: Rocket SSC mathematics question bank (27,640 questions,
+16 chapters). Formula sheet: standard school-level results, written out for the CSAT. Typefaces: Newsreader and Inter, SIL Open Font License 1.1.
 
 Personal study project, **not affiliated with UPSC**. Progress is stored in your browser
 only.
