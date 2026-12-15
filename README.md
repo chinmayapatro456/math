@@ -1,113 +1,125 @@
-# CSAT Math — Practice
+# CSAT Maths — Practice
 
 A fast, distraction-free website for practising the mathematics and data-interpretation
-portion of the UPSC CSAT (Paper II). Built to hold a bank of ~50,000 questions and to be
-comfortable to use on a phone during a commute and on a laptop during a full mock.
+half of the UPSC CSAT (Paper II): **51,018 worked questions with full solutions across 20
+chapters**, taken as chapter drills, mixed sets, or a timed 80-question mock.
 
-Live at: `https://<username>.github.io/math/` (GitHub Pages, once enabled)
+Built as a static site — plain HTML, CSS and JavaScript, no build step, no framework, no
+dependencies — so it runs from GitHub Pages and keeps working on a slow connection.
+
+Live at: `https://<username>.github.io/math/`
 
 ---
 
 ## What it does
 
-- **Practice by topic** — pick one area (say, Percentages) and drill it.
-- **Mixed practice** — questions drawn from the whole bank, weighted by how often you get
-  a topic wrong.
-- **Timed mock** — 80 questions in 120 minutes, with a running clock and a question palette.
-- **Review** — every wrong answer is kept, with its worked solution, for a second attempt.
-- **Instant feedback** — the correct option and the solution appear the moment you answer,
-  unless you are in mock mode.
-- **Works offline** — it is a static site; questions are cached after the first visit, so a
-  dropped connection does not end a session.
-- **No account, no tracking** — progress, streaks and bookmarks live in your browser's
-  local storage. Nothing is sent anywhere.
+- **Chapter practice** — pick one of the 20 chapters and a length, and the questions come
+  in random order from the whole chapter, not the first 20 of it.
+- **Mixed practice** — questions drawn across every chapter, weighted by chapter size, so a
+  set looks like the paper rather than like a chapter test.
+- **Timed mock** — 80 questions in 120 minutes, sampled across all chapters in the bank's
+  own proportions. The clock submits for you at zero.
+- **Instant feedback** (optional) — the key and the full worked solution appear as you
+  answer, instead of at the end.
+- **Negative marking** (optional) — +2.5 correct, −0.83 wrong, 0 skipped, the CSAT pattern.
+  Off, a wrong answer costs nothing.
+- **Question palette, flagging, bookmarks** — jump anywhere, mark what to come back to.
+- **Review after every session** — score ring, accuracy, time per question, chapter-wise
+  bars, and every wrong question with its solution in full.
+- **Wrong-answer queue** — wrong answers are remembered; a correct retry removes them.
+- **Saved locally** — attempts, chapter accuracy and the wrong queue live in this browser's
+  local storage. No account, no server, nothing sent anywhere.
+- **Dark and light themes**, keyboard shortcuts on desktop (`A`–`D` answer, `N` next,
+  `P` previous, `F` flag), and a phone layout with 44 px tap targets.
 
-## Interface
+## The question bank
 
-The whole point of the site is that the question is the loudest thing on the screen.
+| # | Chapter | Category | Questions |
+| ---: | :--- | :--- | ---: |
+| 1 | Number System | Arithmetic | 3,494 |
+| 2 | LCM and HCF | Arithmetic | 825 |
+| 3 | Simplification & Decimals | Arithmetic | 4,066 |
+| 4 | Percentage | Arithmetic | 2,021 |
+| 5 | Profit, Loss & Discount | Arithmetic | 5,609 |
+| 6 | Simple & Compound Interest | Arithmetic | 3,127 |
+| 7 | Ratio and Proportion | Arithmetic | 2,718 |
+| 8 | Partnership & Ages | Arithmetic | 2,241 |
+| 9 | Average | Arithmetic | 2,078 |
+| 10 | Time, Work & Pipes-Cisterns | Arithmetic | 3,269 |
+| 11 | Time, Speed & Distance, Trains & Boats | Arithmetic | 3,212 |
+| 12 | Mixture & Alligation | Arithmetic | 485 |
+| 13 | Algebra & Polynomials | Advance | 2,986 |
+| 14 | Geometry (Triangles & Circles) | Advance | 2,982 |
+| 15 | Mensuration 2D (Area & Perimeter) | Advance | 3,404 |
+| 16 | Mensuration 3D (Surface Area & Volume) | Advance | 1,548 |
+| 17 | Trigonometry & Identities | Advance | 2,363 |
+| 18 | Heights and Distances | Advance | 252 |
+| 19 | Coordinate Geometry | Advance | 134 |
+| 20 | Statistics & Data Interpretation | Advance | 4,204 |
+| | **Total** | | **51,018** |
 
-- **One question at a time**, in a centred card on a calm, low-contrast background. Nothing
-  else competes for attention.
-- **Large, readable type** for the question stem; options as full-width rows with a lettered
-  badge, so they are easy to tap with a thumb.
-- **Colour used only for meaning** — green for correct, red for wrong, amber for skipped.
-  Everything else stays neutral.
-- **Dark and light themes**, following the system preference, with a manual toggle that is
-  remembered.
-- **Keyboard first** on desktop: `1`–`4` or `A`–`D` to answer, `Enter` to go next, `S` to skip,
-  `B` to bookmark, `T` to toggle the timer, `?` for the shortcut sheet.
-- **A slim progress bar** and a question palette for mocks, so you always know where you are.
-- **A small results panel** after each set: accuracy, time per question, and the two topics
-  that need work.
-- **Maths rendered properly** — inline fractions, exponents and roots, not ASCII stand-ins.
-- **Mobile first**: single column, no horizontal scroll, tap targets at least 44 px.
-- Respects `prefers-reduced-motion`; no animation longer than 150 ms.
+Every question carries four options, a key, a difficulty, the exam it came from, and a
+worked solution.
 
-## Tech
+**Figures.** About 17,000 questions contain a diagram, and those images are hot-linked from
+the source CDN rather than stored here. If those URLs ever expire or block hot-linking, the
+fix is to download them into `assets/img/` and rewrite the image paths in the chunks — the
+renderer takes any `![alt](url)` and shows it on a white plate.
 
-Plain HTML, CSS and JavaScript — no framework, no build step, no dependencies to install.
-That keeps the site fast on a cheap phone and means it can be edited by hand.
+## How the data loads
+
+51,018 questions with solutions is about 54 MB, which no phone should download to answer
+twenty questions. So the bank is split and fetched on demand:
 
 ```
-math/
-├── index.html              # the app shell
-├── assets/
-│   ├── css/style.css       # all styling, themes as CSS custom properties
-│   ├── js/app.js           # router, session state, progress storage
-│   ├── js/quiz.js          # question selection, scoring, review queue
-│   └── js/math.js          # math rendering helper
-├── data/
-│   ├── index.json          # manifest: topics, counts, file names
-│   └── topics/             # question files, one per topic
-│       ├── percentages.json
-│       ├── time-and-work.json
-│       └── ...
-└── README.md
+data/
+├── manifest.json        # 55 KB: chapters, counts, chunk names, answer keys
+├── q/
+│   ├── c1-1.json        # 250 questions, chapter 1, positions 1–250
+│   ├── c1-2.json
+│   └── ...              # 213 chunks in all
+└── mocks/
+    ├── index.json
+    └── mock-1.json      # a pre-sampled 80-question paper
 ```
 
-### Question data format
+The page reads `manifest.json` once, then fetches only the chunk holding the question you
+are on. The manifest also carries the answer key of every question as a compact digit
+string, so a session is graded without downloading the questions you skipped. Chunks are
+cached in memory for the rest of the visit.
 
-`data/index.json` lists what exists, so the app never has to guess:
+### Question record
 
 ```json
 {
-  "version": 1,
-  "total": 50000,
-  "topics": [
-    { "id": "percentages", "name": "Percentages", "file": "topics/percentages.json", "count": 3120 }
-  ]
+  "id": "c5-42",
+  "ch": 5,
+  "n": 42,
+  "d": "medium",
+  "src": "RRB ALP & Tech (Technician) 2026 CBT-1 (06 Mar 2026, Shift 1)",
+  "ty": "Type 7 · Successive Discount",
+  "q": "A shopkeeper marks an item 40% above cost and offers two successive discounts...",
+  "o": ["...", "...", "...", "..."],
+  "a": 1,
+  "s": "Let the cost price be 100..."
 }
 ```
 
-Each topic file is an array of questions:
+`a` is the zero-based index of the correct option. `q` and `s` are Markdown: bold, italics,
+lists, tables and images all render.
 
-```json
-[
-  {
-    "id": "pct-0001",
-    "topic": "percentages",
-    "difficulty": "easy",
-    "question": "A number is increased by 20% and then decreased by 20%. The net change is:",
-    "options": ["no change", "4% increase", "4% decrease", "2% decrease"],
-    "answer": 2,
-    "solution": "Let the number be 100. 100 → 120 → 96, a net decrease of 4%.",
-    "tags": ["successive-change"],
-    "source": "CSAT 2015"
-  }
-]
+## Rebuilding the bank
+
+The bank is generated from one Markdown file:
+
+```bash
+python3 tools/build_bank.py path/to/rocketmath_questions_and_answers.md
 ```
 
-- `answer` is the zero-based index of the correct option.
-- `difficulty` is `easy`, `medium` or `hard`.
-- `source` and `tags` are optional but make topic filtering and revision sets much better.
-- Questions with maths are written in LaTeX delimited by `$...$`, rendered at load time.
+That rewrites `data/manifest.json`, all 213 chunks and the twelve mock papers, in about a
+minute. Nothing else needs touching — the site reads whatever the manifest describes.
 
-### Adding questions
-
-Append to the relevant topic file, or add a new file and register it in `data/index.json`.
-Ids must be unique across the bank. Nothing needs rebuilding.
-
-### Running locally
+## Running locally
 
 ```bash
 git clone https://github.com/<username>/math.git
@@ -115,31 +127,34 @@ cd math
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000`. A plain `file://` open will not work, because the browser
-blocks reading the JSON files that way.
+Open `http://localhost:8000`. Opening `index.html` straight from disk will not work: the
+browser blocks `fetch()` of the JSON files over `file://`.
 
-### Hosting
+## Hosting
 
 Settings → Pages → Source: *Deploy from a branch* → `main` / `/ (root)`. The site is live in
-about a minute. Every push updates it.
+about a minute, and every push updates it. The repository must be public for free Pages
+hosting.
 
-## Topic coverage
+## Layout
 
-Number system · HCF and LCM · Percentages · Ratio and proportion · Averages · Profit and loss ·
-Simple and compound interest · Time and work · Pipes and cisterns · Time, speed and distance ·
-Trains and boats · Mixtures and alligation · Mensuration · Progressions · Permutations and
-combinations · Probability · Sets and Venn diagrams · Clocks and calendars · Algebra ·
-Number series · Data interpretation (tables, bar, line, pie, caselets)
+```
+index.html                 the whole app: lobby, quiz and results views
+assets/css/                tokens, base, quiz components, site-specific styles
+assets/fonts/              self-hosted Newsreader and Inter (SIL OFL 1.1)
+assets/js/app.js           the practice engine
+assets/js/md.js            the Markdown renderer for stems and solutions
+assets/js/theme.js         light/dark switch
+assets/js/nav.js           mobile drawer and shared UI
+assets/js/motion.js        scroll reveal, counters, emblem draw-in
+data/                      the question bank, as above
+tools/build_bank.py        regenerates the bank from the source Markdown
+```
 
-## Status
+## Credits
 
-- [x] Repository and question schema
-- [ ] Question bank loaded (~50,000)
-- [ ] Practice, mixed and mock modes
-- [ ] Review queue and progress storage
-- [ ] Theme toggle, keyboard shortcuts, mobile polish
+Question bank: Rocket Math practice set (51,018 questions, 20 chapters), with worked
+solutions. Typefaces: Newsreader and Inter, SIL Open Font License 1.1.
 
-## Note
-
-Question content and solutions are the user's own collection. CSAT question papers are
-published by UPSC; where a question is reproduced, its year is recorded in `source`.
+Personal study project, **not affiliated with UPSC**. Progress is stored in your browser
+only.

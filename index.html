@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CSAT maths practice — 51,018 worked questions with full solutions across 20 chapters of quantitative aptitude and data interpretation, as chapter drills, mixed sets or a timed 80-question mock.">
+  <title>CSAT Maths — Practice</title>
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta name="theme-color" content="#FAF8F5">
+  <meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="CSAT Maths — Practice">
+  <meta property="og:description" content="51,018 worked CSAT maths questions with full solutions, as chapter drills, mixed sets or a timed mock.">
+
+  <script>
+    /* Apply the saved theme before first paint. Light is the default. */
+    try {
+      if (localStorage.getItem('cp_theme') === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        var m = document.querySelectorAll('meta[name="theme-color"]');
+        for (var i = 0; i < m.length; i++) m[i].setAttribute('content', '#16130F');
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="preload" href="assets/fonts/newsreader-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/fonts.css">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/prelims.css">
+  <link rel="stylesheet" href="assets/css/csat.css">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body class="page-prelims">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="nav-brand" href="./index.html">
+        <span class="nav-brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" focusable="false" aria-hidden="true">
+            <path class="mark-pin" d="M20 1.8c-8.2 0-14.9 6.5-14.9 14.5 0 10.3 11.9 20 13.8 21.5a1.7 1.7 0 0 0 2.2 0C23 36.3 34.9 26.6 34.9 16.3 34.9 8.3 28.2 1.8 20 1.8Z"></path>
+            <circle class="mark-disc" cx="20" cy="15.8" r="10.4"></circle>
+            <text class="mark-text" x="20" y="20.2" text-anchor="middle">CP</text>
+          </svg>
+        </span>
+        <span>CSAT Maths</span>
+      </a>
+
+      <nav aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="#practice" aria-current="page">Practice</a></li>
+          <li><a class="nav-link" href="#chapters">Chapters</a></li>
+          <li><a class="nav-link" href="#progress">Progress</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false"
+                aria-label="Switch to dark theme" title="Switch to dark theme">
+          <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path>
+          </svg>
+          <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M19.1 4.9l-1.8 1.8M6.7 17.3l-1.8 1.8"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false"
+                aria-controls="mobile-nav-drawer" aria-label="Open navigation menu">
+          <svg data-icon-menu viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <svg data-icon-close style="display:none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="nav-backdrop" data-nav-backdrop></div>
+  <nav id="mobile-nav-drawer" class="nav-drawer" data-nav-drawer aria-label="Mobile navigation" aria-hidden="true">
+    <div class="nav-drawer-head">
+      <span>Menu</span>
+      <button type="button" class="nav-drawer-close" data-nav-close aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <ul class="nav-drawer-list">
+      <li><a class="nav-link" href="#practice">Practice</a></li>
+      <li><a class="nav-link" href="#chapters">Chapters</a></li>
+      <li><a class="nav-link" href="#progress">Progress</a></li>
+    </ul>
+  </nav>
+
+  <main id="main-content">
+    <section class="page-header">
+      <div class="container">
+        <span class="stage-emblem" aria-hidden="true">
+          <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4"
+               stroke-linecap="round" stroke-linejoin="round" data-draw-svg focusable="false">
+            <path data-draw-path d="M48 20a7 7 0 1 0 0 .1"></path>
+            <path data-draw-path d="M43 26 26 76"></path>
+            <path data-draw-path d="M53 26 70 76"></path>
+            <path data-draw-path d="M31 62h34"></path>
+            <path data-draw-path d="M18 84h60"></path>
+          </svg>
+        </span>
+        <span class="eyebrow">Paper II · Quantitative Aptitude &amp; Data Interpretation</span>
+        <h1><span class="accent">CSAT Maths</span></h1>
+        <p class="lead">
+          51,018 worked questions with full step-by-step solutions, across all 20 chapters of
+          the CSAT maths syllabus — from the number system to statistics and data
+          interpretation. Drill one chapter, mix them up, or sit a timed 80-question paper.
+        </p>
+
+        <div class="prelims-badges" aria-live="polite">
+          <span class="tag tag--accent" id="total-badge">51,018 questions</span>
+          <span class="tag tag--sky" id="chapter-badge">20 chapters</span>
+          <span class="tag tag--sage" id="attempt-badge">0 attempts</span>
+        </div>
+
+        <div class="notice notice--callout">
+          <span class="notice-body">
+            <strong>Marking:</strong> +2.5 for a correct answer, −0.83 for a wrong one, 0 for a
+            skip — the CSAT paper is 80 questions for 200 marks and qualifies at 33%. Every
+            question here carries its own solution, so a wrong answer is a lesson rather than a
+            dead end. Progress is saved in this browser only.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="practice">
+      <div class="container">
+
+        <!-- VIEW 1: LOBBY -->
+        <div id="view-lobby">
+          <div class="tabs mode-tabs" role="tablist" aria-label="Practice mode" id="mode-tabs">
+            <button type="button" class="tab-btn" role="tab" aria-selected="true" data-mode="chapter" aria-label="Chapter practice">Chapter</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="mixed" aria-label="Mixed practice">Mixed</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-mode="mock" aria-label="Timed mock paper">Mock</button>
+          </div>
+
+          <div class="card setup-card">
+            <p class="mode-desc" id="mode-desc"></p>
+
+            <div class="setup-grid">
+              <div data-field="chapter">
+                <label class="field-label" for="chapter-select">Chapter</label>
+                <select id="chapter-select" class="select"></select>
+              </div>
+
+              <div data-field="count">
+                <label class="field-label" for="count-select">Questions</label>
+                <select id="count-select" class="select">
+                  <option value="10">10 questions</option>
+                  <option value="20" selected>20 questions</option>
+                  <option value="30">30 questions</option>
+                  <option value="50">50 questions</option>
+                  <option value="100">100 questions</option>
+                  <option value="200">All (up to 200)</option>
+                </select>
+              </div>
+
+              <div data-field="paper" hidden>
+                <label class="field-label" for="paper-select">Mock paper</label>
+                <select id="paper-select" class="select">
+                  <option value="0">Random paper</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="setup-footer">
+              <div class="setup-options">
+                <label class="neg-toggle">
+                  <input type="checkbox" id="neg-marking" checked>
+                  <span>Negative marking (<strong>+2.5</strong> correct, <strong>−0.83</strong> wrong, <strong>0</strong> skipped)</span>
+                </label>
+                <label class="neg-toggle">
+                  <input type="checkbox" id="instant">
+                  <span>Instant feedback — reveal the key and the solution as you answer</span>
+                </label>
+              </div>
+
+              <div class="start-row">
+                <span class="muted match-count" id="match-count">0 questions</span>
+                <button type="button" class="btn btn-primary" id="start-btn">Start practice</button>
+              </div>
+            </div>
+          </div>
+
+          <div id="chapters">
+            <div class="card-head-row" style="margin-top:var(--space-8)">
+              <h2 class="sub-heading">Chapters</h2>
+              <span class="muted small-meta">Pick a chapter to start at once</span>
+            </div>
+            <div class="chapter-grid" id="chapter-grid"></div>
+          </div>
+
+          <div class="lobby-lower" id="progress">
+            <article class="card">
+              <div class="card-head-row">
+                <h2 class="sub-heading">Chapter accuracy</h2>
+                <span class="muted small-meta">Saved locally</span>
+              </div>
+              <div id="accuracy-list" class="accuracy-list"></div>
+            </article>
+
+            <article class="card">
+              <div class="card-head-row">
+                <h2 class="sub-heading">Recent attempts</h2>
+              </div>
+              <div id="attempts-list" class="attempts-list"></div>
+              <div class="backup-bar">
+                <button type="button" class="btn btn-secondary btn-sm" id="retry-wrong">Practise wrong answers</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="clear-progress">Clear progress</button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- VIEW 2: QUIZ -->
+        <div id="view-quiz" hidden>
+          <div class="quiz-progressbar" aria-hidden="true">
+            <span class="quiz-progressbar-fill" id="quiz-progress"></span>
+          </div>
+
+          <div class="card quiz-topbar">
+            <div class="quiz-top-left">
+              <span class="tag tag--accent" id="mode-label">Practice</span>
+              <span class="quiz-progress-text" id="progress-text">Question 1 of 20</span>
+            </div>
+            <div class="quiz-top-right">
+              <span class="quiz-timer" id="quiz-timer" aria-live="off">00:00</span>
+              <button type="button" class="btn btn-primary btn-sm" id="submit-btn">Submit</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="exit-btn">Exit</button>
+            </div>
+          </div>
+
+          <div class="quiz-timer-track" id="timer-track" hidden aria-hidden="true">
+            <span class="quiz-timer-fill" id="timer-fill"></span>
+          </div>
+
+          <div class="quiz-layout">
+            <article class="card question-stage" aria-live="polite">
+              <div class="q-meta-row" id="q-meta"></div>
+              <div id="q-body">
+                <div class="q-skeleton" aria-hidden="true"><span></span><span></span><span></span></div>
+              </div>
+              <div class="options-list" id="q-options" role="radiogroup" aria-label="Answer choices"></div>
+              <p class="q-feedback" id="q-feedback" role="status" aria-live="polite" hidden></p>
+
+              <div class="q-tools-row">
+                <button type="button" class="btn btn-ghost btn-sm" id="clear-choice">Clear answer</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="flag-btn" aria-pressed="false">⚑ Flag for review</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="bookmark-btn" aria-pressed="false">☆ Bookmark</button>
+              </div>
+
+              <div class="q-nav-row">
+                <button type="button" class="btn btn-secondary" id="prev-btn">← Previous (P)</button>
+                <span class="kbd-hint">Keys: <kbd>A</kbd>–<kbd>D</kbd> answer · <kbd>N</kbd> next · <kbd>P</kbd> prev · <kbd>F</kbd> flag</span>
+                <button type="button" class="btn btn-primary" id="next-btn">Next (N) →</button>
+              </div>
+            </article>
+
+            <aside class="card palette-panel" aria-label="Question palette">
+              <div class="palette-head">
+                <h2 class="palette-title">Question palette</h2>
+                <span class="muted small-meta" id="palette-summary">0 answered</span>
+              </div>
+              <div class="palette-grid" id="palette"></div>
+              <div class="palette-legend" aria-hidden="true">
+                <span><i class="dot dot--answered"></i> Answered</span>
+                <span><i class="dot dot--current"></i> Current</span>
+                <span><i class="dot dot--flagged"></i> Flagged</span>
+              </div>
+            </aside>
+          </div>
+        </div>
+
+        <!-- VIEW 3: RESULTS -->
+        <div id="view-results" hidden>
+          <div class="results-header">
+            <div>
+              <span class="eyebrow">Session summary</span>
+              <h2 id="results-title">Practice complete</h2>
+            </div>
+            <div class="results-actions">
+              <button type="button" class="btn btn-primary" id="retry-wrong-2">Retry wrong only</button>
+              <button type="button" class="btn btn-secondary" id="back-btn">Back to setup</button>
+            </div>
+          </div>
+
+          <div class="score-hero" id="score-hero" aria-live="polite"></div>
+          <div class="results-kpis" id="kpis"></div>
+
+          <section class="card results-breakdown" aria-labelledby="breakdown-heading">
+            <h3 id="breakdown-heading">Chapter-wise breakdown</h3>
+            <div id="topic-chart" class="subject-bars"></div>
+          </section>
+
+          <section class="results-review" aria-labelledby="review-heading">
+            <div class="review-head">
+              <h3 id="review-heading">Question review</h3>
+              <div class="review-filters" role="group" aria-label="Filter reviewed questions">
+                <button type="button" class="chip is-active" data-review="wrong" aria-pressed="true">Wrong only</button>
+                <button type="button" class="chip" data-review="all" aria-pressed="false">All questions</button>
+                <button type="button" class="chip" data-review="skipped" aria-pressed="false">Skipped</button>
+              </div>
+            </div>
+            <div id="review-list" class="review-list"></div>
+          </section>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer site-footer--band">
+    <div class="container footer-inner">
+      <div class="footer-top">
+        <span class="footer-brand">CSAT Maths · Practice</span>
+        <ul class="footer-links">
+          <li><a href="#practice">Practice</a></li>
+          <li><a href="#chapters">Chapters</a></li>
+          <li><a href="#progress">Progress</a></li>
+        </ul>
+      </div>
+      <p class="footer-disclaimer">
+        Personal open study workspace for CSAT self-preparation. <strong>Not affiliated with UPSC</strong>
+        or any government body. All progress is stored locally in your browser.
+      </p>
+      <p class="footer-credit">
+        Question bank: Rocket Math practice set, 51,018 questions across 20 chapters, with
+        worked solutions.
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/js/md.js" defer></script>
+  <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/nav.js" defer></script>
+  <script src="assets/js/motion.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</body>
+</html>

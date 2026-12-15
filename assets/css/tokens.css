@@ -1,0 +1,456 @@
+/* ==========================================================================
+   Design Tokens — Chinmaya Patro UPSC Study Desk
+   Editorial light theme (warm ivory, ink, terracotta) with an opt-in dark
+   theme. Every colour has exactly one job:
+
+     terracotta  primary action, active state, Prelims stage
+     sage        progress and success only
+     sky         Geography / Optional stage only
+     butter      the highlight swipe behind an italic word, nothing else
+     slate/ink   Mains stage, body copy, data ink
+
+   Each exam stage therefore owns a colour triplet (Prelims = terracotta,
+   Mains = ink/slate, Optional = sky) that is reused for tags, ring strokes,
+   card header bands and chart bars on every page. Components read the
+   --stage-* aliases, which body.page-* swaps per page, so a stage colour can
+   never drift between pages.
+
+   Contrast: every ink-on-surface pair below was measured against WCAG 2.1 AA
+   (>= 4.5:1 for body text, >= 3:1 for UI strokes) in both themes. The
+   measurements live beside each value.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Palette — Surfaces & Borders (3-tier light system)
+     Tier 1: warm alabaster page canvas
+     Tier 2: pure white elevated cards with hairline warm borders
+     Tier 3: warm sand section bands                                  */
+  --bg-page: #FAF8F5;
+  --bg-subtle: #F2EDE6;
+  --bg-card: #FFFFFF;
+  --bg-card-hover: #FFFEFC;
+  --bg-sand: #F2EDE6;
+  --bg-sand-deep: #EBE4DA;
+  /* Page canvas as an RGB triplet, for gradients that must fade into it */
+  --page-rgb: 250, 248, 245;
+  --border-subtle: rgba(28, 25, 23, 0.08);
+  --border-strong: rgba(28, 25, 23, 0.16);
+  --border-warm: rgba(120, 98, 82, 0.22);
+
+  /* Palette — Ink & Typography (on ivory: 17.8:1 / 11.2:1 / 5.1:1) */
+  --ink-primary: #141413;
+  --ink-secondary: #3D3C38;
+  --ink-muted: #6B6A64;
+  --ink-on-accent: #FFFFFF;
+
+  /* Palette — Single Primary Accent (Terracotta) */
+  --accent: #D97757;
+  --accent-hover: #C6613F;
+  /* Solid-fill CTA terracotta: deepened so white label text clears WCAG AA
+     (white on #B8563A = 4.7:1, on #A64728 = 5.9:1) */
+  --accent-cta: #B8563A;
+  --accent-cta-hover: #A64728;
+  --accent-ink: #A64728;       /* >= 4.5:1 contrast for small text on ivory/white */
+  --accent-soft: #FBF0EC;
+  --accent-border: #EEC8BA;
+
+  /* Palette — Editorial butter swipe (highlight job only) */
+  --highlight: #F7E8C4;
+  --highlight-soft: #FBF3DC;
+
+  /* Palette — Progress & Success (sage job) */
+  --sage-bg: #EDF3EE;
+  --sage-border: #C9DCCD;
+  --sage-ink: #2C5541;         /* >= 4.5:1 contrast on sage-bg and white */
+
+  /* Data visualisation — muted slate so charts sit under the terracotta accent */
+  --chart-ink: #46545f;
+  --chart-ink-soft: #dfe6ea;
+
+  /* Palette — Geography / Optional (sky job) */
+  --sky-bg: #ECF2F8;
+  --sky-border: #C5D8EA;
+  --sky-ink: #2A5278;          /* >= 4.5:1 contrast on sky-bg and white */
+
+  /* Palette — Semantic States (Quiz, Progress, Flags) */
+  --success-bg: #EBF4EE;
+  --success-border: #BBDAC5;
+  --success-ink: #22543D;
+
+  --danger-bg: #FCEEEB;
+  --danger-border: #F0C2B9;
+  --danger-ink: #9E2F23;
+
+  --warning-bg: #FBF4E4;
+  --warning-border: #E8D2A0;
+  --warning-ink: #7C4F0B;
+
+  /* --------------------------------------------------------------------
+     Exam-stage colours — the fixed triplets
+     Prelims = terracotta, Mains = ink/slate, Optional = sky.
+     bg/border are tints for bands and tags; ink is the text-safe colour;
+     solid is the fill for bars, dots and header bands; on-solid is the
+     label colour that sits on solid.
+     -------------------------------------------------------------------- */
+  --st-prelims-bg: #FBF0EC;
+  --st-prelims-border: #EEC8BA;
+  --st-prelims-ink: #A64728;      /* 5.9:1 on #FBF0EC */
+  --st-prelims-solid: #B8563A;
+  --st-prelims-on-solid: #FFFFFF; /* 4.7:1 on #B8563A */
+
+  --st-mains-bg: #EFF1F2;
+  --st-mains-border: #D2D7DA;
+  --st-mains-ink: #333B42;        /* 9.9:1 on #EFF1F2 */
+  --st-mains-solid: #3A444C;
+  --st-mains-on-solid: #FFFFFF;   /* 9.6:1 on #3A444C */
+
+  --st-optional-bg: #ECF2F8;
+  --st-optional-border: #C5D8EA;
+  --st-optional-ink: #2A5278;     /* 7.6:1 on #ECF2F8 */
+  --st-optional-solid: #2F5F8A;
+  --st-optional-on-solid: #FFFFFF;/* 6.6:1 on #2F5F8A */
+
+  /* The stage aliases a page picks up (default = Prelims) */
+  --stage-bg: var(--st-prelims-bg);
+  --stage-border: var(--st-prelims-border);
+  --stage-ink: var(--st-prelims-ink);
+  --stage-solid: var(--st-prelims-solid);
+  --stage-on-solid: var(--st-prelims-on-solid);
+
+  /* --------------------------------------------------------------------
+     Contrast band — the deep ink section that breaks the ivory scroll
+     -------------------------------------------------------------------- */
+  --band-bg: #171310;
+  --band-bg-deep: #0F0C0A;
+  --band-ink: #F7F2E8;            /* 16.6:1 on #171310, 17.5:1 on #0F0C0A */
+  --band-muted: rgba(247, 242, 232, 0.68); /* composites to #ADAAA3: 8.1:1 on #171310, 8.3:1 on #0F0C0A */
+  --band-line: rgba(247, 242, 232, 0.16);  /* hairline only, decorative (no text sits on it) */
+  --band-accent: #EDA98C;         /* 9.4:1 on #171310, 9.9:1 on #0F0C0A */
+  --band-zone: rgba(178, 205, 233, 0.16);   /* faint Optional-zone tint */
+  --band-zone-stroke: rgba(178, 205, 233, 0.38);
+  --band-map-line: rgba(247, 242, 232, 0.5);
+
+  /* Loading skeletons (shimmer is a background-position move: no layout cost) */
+  --skeleton-base: #EFE9E1;
+  --skeleton-shine: #FBF7F1;
+
+  /* Thin progress meters */
+  --meter-track: #EAE4DB;
+
+  /* Typography — Families (self-hosted, see fonts.css; no external requests) */
+  --font-serif: "Newsreader", "Iowan Old Style", "Palatino Linotype", Palatino,
+    Georgia, serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, "Liberation Mono", monospace;
+
+  /* Typography — Scale
+     Refined so the three tiers of a section read in order at a glance:
+     eyebrow (11px caps) -> heading (28–40px serif) -> lead (17–20px sans). */
+  --text-hero: clamp(2.35rem, 4.2vw + 0.6rem, 3.85rem);
+  --text-h2: clamp(1.9rem, 3.3vw + 0.35rem, 3.4rem);
+  --text-h3: clamp(1.25rem, 0.75vw + 1.02rem, 1.75rem);
+  --text-h4: 1.12rem;
+  --text-lead: clamp(1.05rem, 0.35vw + 0.99rem, 1.2rem);
+  --text-body: clamp(1.0625rem, 0.2vw + 1rem, 1.15rem);
+  --text-ui: 0.9375rem;        /* 15px — buttons, inputs, nav */
+  --text-sm: 0.875rem;         /* 14px — secondary UI labels */
+  --text-xs: 0.78rem;          /* ~12.5px — tags, badges, meta */
+  --text-eyebrow: 0.7rem;      /* small caps label */
+  --measure: 64ch;             /* reading measure for body copy (58ch–65ch) */
+
+  /* Typography — Leading & Tracking */
+  --leading-tight: 1.04;
+  --leading-heading: 1.1;
+  --leading-snug: 1.4;
+  --leading-body: 1.62;
+  --tracking-tight: -0.022em;
+  --tracking-wide: 0.12em;
+
+  /* Layout & Spacing */
+  --container-max: 1180px;
+  --container-narrow: 760px;
+  --nav-height: 68px;
+
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-3: 0.75rem;   /* 12px */
+  --space-4: 1rem;      /* 16px */
+  --space-5: 1.25rem;   /* 20px */
+  --space-6: 1.5rem;    /* 24px */
+  --space-8: 2rem;      /* 32px */
+  --space-10: 2.5rem;   /* 40px */
+  --space-12: 3rem;     /* 48px */
+  --space-16: 4rem;     /* 64px */
+  --space-20: 5rem;     /* 80px */
+  --section-pad: clamp(3rem, 6vw, 5.25rem);
+  --section-pad-tight: clamp(2rem, 3.5vw, 3rem);
+  --gutter: clamp(1rem, 3vw, 1.75rem);
+
+  /* Radii (editorial: soft but not bubbly) */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 22px;
+  --radius-pill: 9999px;
+
+  /* Shadows (soft, warm, diffuse — paper on a desk) */
+  --shadow-xs: 0 1px 2px rgba(24, 22, 18, 0.05);
+  --shadow-sm: 0 1px 2px rgba(24, 22, 18, 0.04), 0 3px 10px -4px rgba(24, 22, 18, 0.08);
+  --shadow-md: 0 2px 4px rgba(24, 22, 18, 0.04), 0 12px 28px -12px rgba(24, 22, 18, 0.16);
+  --shadow-lg: 0 4px 8px rgba(24, 22, 18, 0.04), 0 28px 60px -28px rgba(24, 22, 18, 0.28);
+  --shadow-photo: 0 2px 6px rgba(24, 22, 18, 0.06), 0 30px 60px -30px rgba(24, 22, 18, 0.4);
+  --shadow-warm: 0 1px 2px rgba(122, 78, 52, 0.06), 0 8px 18px -8px rgba(122, 78, 52, 0.22);
+  --shadow-lift: 0 2px 4px rgba(122, 78, 52, 0.08), 0 14px 26px -12px rgba(122, 78, 52, 0.3);
+
+  /* Component surfaces that need their own value in each theme */
+  --nav-bg: rgba(250, 248, 245, 0.92);
+  --backdrop: rgba(20, 20, 19, 0.35);
+  --surface-hover: #FBF6F0;
+  --callout-bg: #FDF7EA;
+  --callout-hover: rgba(124, 79, 11, 0.1);
+  --segmented-hover: rgba(255, 255, 255, 0.6);
+  --hairline-shadow: 0 1px 2px rgba(28, 25, 23, 0.08);
+  --hero-grid-line: rgba(20, 20, 19, 0.028);
+  --hero-tint-warm: rgba(217, 119, 87, 0.1);
+  --hero-tint-cool: rgba(44, 85, 65, 0.06);
+  --card-grad-a: #FFFFFF;
+  --card-grad-b: #FFFDFA;
+  --zone-fill: #E4DBCC;
+  --indicator-bg: #FFFFFF;
+  --zone-border: rgba(28, 25, 23, 0.14);
+  --sheet-bg: rgba(250, 248, 245, 0.94);
+  --attempt-tint: rgba(237, 243, 238, 0.3);
+  /* 3D cube — frosted ceramic */
+  --ceramic-rim: rgba(120, 98, 82, 0.22);
+  --ceramic-a: #FFFFFF;
+  --ceramic-b: #F7F3EC;
+  --ceramic-c: #EFE9DF;
+  --ceramic-inset: rgba(255, 255, 255, 0.95);
+  --ceramic-shade: rgba(120, 98, 82, 0.35);
+  --ceramic-front-a: #FFFDFB;
+  --ceramic-front-b: #FDF1EA;
+  --ceramic-back-a: #FBFDFF;
+  --ceramic-back-b: #EEF4FA;
+  --ceramic-right-a: #FBFDFB;
+  --ceramic-right-b: #EEF4EF;
+  --ceramic-top-a: #FFFFFF;
+  --ceramic-top-b: #F6F2EA;
+  --ceramic-bottom-a: #F2EDE4;
+  --ceramic-bottom-b: #E6DFD2;
+  --ground-shadow: rgba(24, 22, 18, 0.22);
+
+  /* Focus State */
+  --focus-outline: 2px solid var(--accent-hover);
+  --focus-ring: 0 0 0 4px rgba(217, 119, 87, 0.28);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-soft: cubic-bezier(0.16, 0.84, 0.44, 1);
+  --dur-fast: 150ms;
+  --dur-med: 260ms;
+  --dur-slow: 420ms;
+  --dur-reveal: 380ms;        /* scroll reveals: subtle and fast */
+  --dur-hero: 280ms;          /* above-the-fold entrance */
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-nav: 100;
+  --z-drawer: 150;
+  --z-modal: 200;
+}
+
+/* Stage aliases per page — the one place a page's stage colour is decided.
+   Components then only ever speak --stage-*. */
+body.page-prelims,
+body.page-home {
+  --stage-bg: var(--st-prelims-bg);
+  --stage-border: var(--st-prelims-border);
+  --stage-ink: var(--st-prelims-ink);
+  --stage-solid: var(--st-prelims-solid);
+  --stage-on-solid: var(--st-prelims-on-solid);
+}
+
+body.page-mains,
+body.page-syllabus {
+  --stage-bg: var(--st-mains-bg);
+  --stage-border: var(--st-mains-border);
+  --stage-ink: var(--st-mains-ink);
+  --stage-solid: var(--st-mains-solid);
+  --stage-on-solid: var(--st-mains-on-solid);
+}
+
+body.page-optional {
+  --stage-bg: var(--st-optional-bg);
+  --stage-border: var(--st-optional-border);
+  --stage-ink: var(--st-optional-ink);
+  --stage-solid: var(--st-optional-solid);
+  --stage-on-solid: var(--st-optional-on-solid);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 0.01ms;
+    --dur-med: 0.01ms;
+    --dur-slow: 0.01ms;
+    --dur-reveal: 0.01ms;
+  }
+}
+
+/* ==========================================================================
+   Dark theme — opt-in only (light stays the default; see assets/js/theme.js)
+   Warm charcoal surfaces, the same terracotta accent lifted a step for
+   legibility, and every value below verified at >= 4.5:1 for body text.
+   ========================================================================== */
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Surfaces & borders */
+  --bg-page: #16130F;
+  --bg-subtle: #1E1A15;
+  --bg-card: #201C17;
+  --bg-card-hover: #26211B;
+  --bg-sand: #1E1A15;
+  --bg-sand-deep: #2A241D;
+  --page-rgb: 22, 19, 15;
+  --border-subtle: rgba(245, 241, 234, 0.10);
+  --border-strong: rgba(245, 241, 234, 0.20);
+  --border-warm: rgba(224, 139, 106, 0.30);
+
+  /* Ink (on #16130F: 15.9:1 / 11.9:1 / 6.7:1) */
+  --ink-primary: #F6F1E9;
+  --ink-secondary: #D8D0C4;
+  --ink-muted: #A79C8D;
+  --ink-on-accent: #FFFFFF;
+
+  /* Accent */
+  --accent: #E08B6A;
+  --accent-hover: #EDA184;
+  --accent-ink: #F2AC90;       /* 9.6:1 on #16130F */
+  --accent-soft: #2C221C;
+  --accent-border: rgba(224, 139, 106, 0.34);
+  --accent-cta: #B8563A;
+  --accent-cta-hover: #A94D33;
+
+  /* Editorial butter swipe behind the italic accent word */
+  --highlight: rgba(247, 232, 196, 0.16);
+  --highlight-soft: rgba(247, 232, 196, 0.10);
+
+  /* Progress & success */
+  --sage-bg: #1A2620;
+  --sage-border: rgba(159, 208, 178, 0.28);
+  --sage-ink: #A2D3B5;
+
+  /* Geography / Optional */
+  --sky-bg: #18222C;
+  --sky-border: rgba(169, 199, 230, 0.26);
+  --sky-ink: #B2CDE9;
+
+  /* Data visualisation */
+  --chart-ink: #9FB3C0;
+  --chart-ink-soft: #2E3A42;
+
+  /* Semantic states */
+  --success-bg: #16241C;
+  --success-border: rgba(162, 211, 181, 0.28);
+  --success-ink: #A2D3B5;
+  --danger-bg: #2A1A17;
+  --danger-border: rgba(240, 160, 140, 0.30);
+  --danger-ink: #F2A793;
+  --warning-bg: #2A2114;
+  --warning-border: rgba(232, 210, 160, 0.28);
+  --warning-ink: #EFCE92;
+
+  /* Exam-stage triplets — lifted for dark surfaces */
+  --st-prelims-bg: #2C221C;
+  --st-prelims-border: rgba(224, 139, 106, 0.34);
+  --st-prelims-ink: #F2AC90;      /* 9.6:1 on #2C221C */
+  /* Deepened from #C0613F so the white label clears AA: white on #B75C3D is
+     4.55:1 (it was 4.18:1 before). The fill itself still reads as terracotta
+     against the dark canvas: #B75C3D on #16130F = 4.07:1. */
+  --st-prelims-solid: #B75C3D;
+  --st-prelims-on-solid: #FFFFFF; /* 4.55:1 on #B75C3D */
+
+  --st-mains-bg: #23262A;
+  --st-mains-border: rgba(198, 210, 220, 0.24);
+  --st-mains-ink: #C6D2DC;        /* 10.4:1 on #23262A */
+  --st-mains-solid: #7C8B98;
+  --st-mains-on-solid: #12161A;   /* 5.7:1 on #7C8B98 */
+
+  --st-optional-bg: #18222C;
+  --st-optional-border: rgba(169, 199, 230, 0.26);
+  --st-optional-ink: #B2CDE9;     /* 10.9:1 on #18222C */
+  --st-optional-solid: #6E9BC4;
+  --st-optional-on-solid: #101820;/* 6.2:1 on #6E9BC4 */
+
+  /* Contrast band — dark terracotta-brown, still a distinct step */
+  --band-bg: #241812;
+  --band-bg-deep: #1A110C;
+  --band-ink: #FBF4EC;            /* 15.9:1 on #241812, 17.1:1 on #1A110C */
+  --band-muted: rgba(251, 244, 236, 0.7);  /* composites to #BFB6AC: 8.3:1 on #241812, 8.7:1 on #1A110C */
+  --band-line: rgba(251, 244, 236, 0.18);  /* hairline only, decorative */
+  --band-accent: #F0B295;         /* 9.5:1 on #241812, 10.2:1 on #1A110C */
+  --band-zone: rgba(169, 199, 230, 0.14);
+  --band-zone-stroke: rgba(169, 199, 230, 0.34);
+  --band-map-line: rgba(251, 244, 236, 0.55);
+
+  /* Skeletons & meters */
+  --skeleton-base: #292319;
+  --skeleton-shine: #332C22;
+  --meter-track: #2E2821;
+
+  /* Shadows sit on dark surfaces: deeper, less diffuse */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 3px 10px -4px rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 2px 4px rgba(0, 0, 0, 0.4), 0 12px 28px -12px rgba(0, 0, 0, 0.6);
+  --shadow-lg: 0 4px 8px rgba(0, 0, 0, 0.45), 0 28px 60px -28px rgba(0, 0, 0, 0.8);
+  --shadow-photo: 0 2px 6px rgba(0, 0, 0, 0.4), 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+  --shadow-warm: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 18px -8px rgba(0, 0, 0, 0.6);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.45), 0 14px 26px -12px rgba(0, 0, 0, 0.7);
+
+  /* Component surfaces */
+  --nav-bg: rgba(22, 19, 15, 0.92);
+  --backdrop: rgba(0, 0, 0, 0.62);
+  --surface-hover: #2A231C;
+  --callout-bg: #2A2118;
+  --callout-hover: rgba(255, 214, 140, 0.12);
+  --segmented-hover: rgba(255, 255, 255, 0.06);
+  --hairline-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  --hero-grid-line: rgba(246, 241, 233, 0.05);
+  --hero-tint-warm: rgba(224, 139, 106, 0.10);
+  --hero-tint-cool: rgba(159, 208, 178, 0.05);
+  --card-grad-a: #221E19;
+  --card-grad-b: #1E1A16;
+  --zone-fill: #2A241D;
+  --indicator-bg: #2F2822;
+  --zone-border: rgba(246, 241, 233, 0.16);
+  --sheet-bg: rgba(32, 28, 23, 0.94);
+  --attempt-tint: rgba(162, 211, 181, 0.08);
+
+  /* 3D cube — dark ceramic */
+  --ceramic-rim: rgba(246, 241, 233, 0.18);
+  --ceramic-a: #362F28;
+  --ceramic-b: #302A23;
+  --ceramic-c: #292319;
+  --ceramic-inset: rgba(255, 255, 255, 0.07);
+  --ceramic-shade: rgba(0, 0, 0, 0.55);
+  --ceramic-front-a: #402E24;
+  --ceramic-front-b: #37271F;
+  --ceramic-back-a: #26313C;
+  --ceramic-back-b: #212B34;
+  --ceramic-right-a: #26312B;
+  --ceramic-right-b: #212A25;
+  --ceramic-top-a: #3A332B;
+  --ceramic-top-b: #332C23;
+  --ceramic-bottom-a: #1B1712;
+  --ceramic-bottom-b: #15120E;
+  --ground-shadow: rgba(0, 0, 0, 0.6);
+
+  --focus-ring: 0 0 0 4px rgba(224, 139, 106, 0.38);
+}
