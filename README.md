@@ -3,7 +3,7 @@
 A fast, distraction-free website for practising the mathematics and data-interpretation
 half of the UPSC CSAT (Paper II). Two pages, one design:
 
-- **Practice (`/`)** — **67,915 questions in 25 chapters**, with the answer key and no
+- **Practice (`/`)** — **74,079 questions in 25 chapters**, with the answer key and no
   worked solutions, taken as chapter drills, mixed sets, or a timed 80-question mock.
 - **Formulas (`/formulas/`)** — 155 quantitative-aptitude formulas in 17 topics, each with
   a worked example, with a topic rail, search, copy buttons and a printable sheet.
@@ -39,7 +39,9 @@ Live at: `https://<username>.github.io/math/`
 
 ## The question bank
 
-Three sources, merged into one chapter-wise set, with exact repeats dropped:
+Four sources, merged into one chapter-wise set, with exact repeats dropped. Questions that
+differ only in formatting — `5/34` against `(5)/(34)`, a bold label, a stray space — are all
+kept: the audit removes only a question that repeats an earlier one word for word.
 
 | Source | Questions |
 | :--- | ---: |
@@ -47,36 +49,36 @@ Three sources, merged into one chapter-wise set, with exact repeats dropped:
 | Rocket SSC mathematics bank | 27,083 |
 | Topic-wise quantitative-aptitude collection (R.S. Aggarwal, RRB NTPC, CAT, SSC, Wiley) | 10,790 |
 | Campus-interview volumes I & II (Dinesh Khattar) | 3,985 |
-| **Unique after the duplicate audit** | **67,915** |
+| **Unique after the exact-duplicate audit** | **74,079** |
 
 | # | Chapter | Category | Questions |
 | ---: | :--- | :--- | ---: |
-| 1 | Number System | Arithmetic | 5,454 |
-| 2 | LCM and HCF | Arithmetic | 539 |
-| 3 | Simplification, Decimals & Surds | Arithmetic | 5,662 |
-| 4 | Percentage | Arithmetic | 3,161 |
-| 5 | Profit, Loss & Discount | Arithmetic | 6,763 |
-| 6 | Simple & Compound Interest | Arithmetic | 3,781 |
-| 7 | Ratio and Proportion | Arithmetic | 3,471 |
-| 8 | Partnership & Ages | Arithmetic | 2,452 |
-| 9 | Average | Arithmetic | 2,516 |
-| 10 | Time, Work & Pipes-Cisterns | Arithmetic | 4,081 |
-| 11 | Time, Speed & Distance, Trains & Boats | Arithmetic | 4,163 |
-| 12 | Mixture & Alligation | Arithmetic | 693 |
-| 13 | Algebra & Polynomials | Advance | 3,887 |
-| 14 | Geometry (Triangles & Circles) | Advance | 4,114 |
-| 15 | Mensuration 2D (Area & Perimeter) | Advance | 4,580 |
-| 16 | Mensuration 3D (Surface Area & Volume) | Advance | 2,077 |
-| 17 | Trigonometry & Identities | Advance | 2,978 |
-| 18 | Heights and Distances | Advance | 334 |
-| 19 | Coordinate Geometry | Advance | 208 |
-| 20 | Statistics & Data Interpretation | Advance | 5,252 |
-| 21 | Logarithms & Functions | Advance | 331 |
-| 22 | Progressions & Series | Advance | 490 |
-| 23 | Permutation, Combination & Probability | Advance | 727 |
-| 24 | Clocks & Calendars | Arithmetic | 131 |
-| 25 | Miscellaneous | Advance | 70 |
-| | **Total** | | **67,915** |
+| 1 | Number System | Arithmetic | 5,628 |
+| 2 | LCM and HCF | Arithmetic | 660 |
+| 3 | Simplification, Decimals & Surds | Arithmetic | 6,614 |
+| 4 | Percentage | Arithmetic | 3,360 |
+| 5 | Profit, Loss & Discount | Arithmetic | 7,174 |
+| 6 | Simple & Compound Interest | Arithmetic | 4,037 |
+| 7 | Ratio and Proportion | Arithmetic | 4,080 |
+| 8 | Partnership & Ages | Arithmetic | 2,489 |
+| 9 | Average | Arithmetic | 2,694 |
+| 10 | Time, Work & Pipes-Cisterns | Arithmetic | 4,461 |
+| 11 | Time, Speed & Distance, Trains & Boats | Arithmetic | 4,438 |
+| 12 | Mixture & Alligation | Arithmetic | 831 |
+| 13 | Algebra & Polynomials | Advance | 4,451 |
+| 14 | Geometry (Triangles & Circles) | Advance | 4,282 |
+| 15 | Mensuration 2D (Area & Perimeter) | Advance | 4,811 |
+| 16 | Mensuration 3D (Surface Area & Volume) | Advance | 2,517 |
+| 17 | Trigonometry & Identities | Advance | 3,488 |
+| 18 | Heights and Distances | Advance | 343 |
+| 19 | Coordinate Geometry | Advance | 228 |
+| 20 | Statistics & Data Interpretation | Advance | 5,719 |
+| 21 | Logarithms & Functions | Advance | 333 |
+| 22 | Progressions & Series | Advance | 492 |
+| 23 | Permutation, Combination & Probability | Advance | 746 |
+| 24 | Clocks & Calendars | Arithmetic | 132 |
+| 25 | Miscellaneous | Advance | 71 |
+| | **Total** | | **74,079** |
 
 Every question carries its options and the key, and nothing else. Difficulty is `easy`,
 `medium` or `hard`; the third source arrived without a difficulty, so its questions are all
@@ -89,7 +91,7 @@ renderer takes any `![alt](url)` and shows it on a white plate.
 
 ## How the data loads
 
-67,915 questions is a lot to hand a phone that wanted twenty, so the bank is split and
+74,079 questions is a lot to hand a phone that wanted twenty, so the bank is split and
 fetched on demand:
 
 ```
@@ -98,7 +100,7 @@ data/
 ├── q/
 │   ├── c1-1.json        # 250 questions, chapter 1, positions 1–250
 │   ├── c1-2.json
-│   └── ...              # 284 chunks in all
+│   └── ...              # 307 chunks in all
 └── mocks/
     ├── index.json
     └── mock-1.json      # a pre-sampled 80-question paper
@@ -156,8 +158,9 @@ python3 tools/add_volume_bank.py path/to/quantitative_aptitude_vol_i_and_ii.md
 python3 tools/strip_sources.py
 
 # 4. the duplicate audit over the whole bank (report first, then apply)
-python3 tools/audit_duplicates.py
-python3 tools/audit_duplicates.py --apply
+#    --exact-only keeps questions that differ only in formatting
+python3 tools/audit_duplicates.py --exact-only
+python3 tools/audit_duplicates.py --apply --exact-only
 ```
 
 Between them they rewrite `data/manifest.json`, every chunk and the twelve mock papers.

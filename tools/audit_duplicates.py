@@ -12,8 +12,9 @@ Exact and near duplicates are removed, keeping the first occurrence in chapter
 order. Stem-only repeats are reported and left in place, because two books can
 print the same question with different distractors and a different key.
 
-    python3 tools/audit_duplicates.py            # report only
-    python3 tools/audit_duplicates.py --apply    # rewrite the bank
+    python3 tools/audit_duplicates.py                      # report only
+    python3 tools/audit_duplicates.py --apply              # rewrite the bank
+    python3 tools/audit_duplicates.py --apply --exact-only # exact duplicates only
 """
 import glob
 import json
@@ -67,6 +68,7 @@ def keys_of(rec):
 
 def main():
     apply = '--apply' in sys.argv
+    exact_only = '--exact-only' in sys.argv
 
     manifest = json.load(open(os.path.join(DATA, 'manifest.json')))
     chapters = {c['num']: dict(c) for c in manifest['chapters']}
@@ -100,7 +102,7 @@ def main():
                 if len(samples['exact']) < 3:
                     samples['exact'].append((seen_exact[exact], rec))
                 continue
-            if near in seen_near:
+            if not exact_only and near in seen_near:
                 near_hits += 1
                 removed += 1
                 if len(samples['near']) < 3:
@@ -117,7 +119,7 @@ def main():
     print('questions        : %d' % before)
     print('unusable records : %d' % invalid)
     print('exact duplicates : %d' % exact_hits)
-    print('near duplicates  : %d' % near_hits)
+    print('near duplicates  : %d' % near_hits if not exact_only else 'near duplicates  : kept (exact-only run)')
     print('removed          : %d' % removed)
     print('bank after       : %d' % (before - removed))
     print('same stem, other options (kept, reported): %d groups, %d questions'
