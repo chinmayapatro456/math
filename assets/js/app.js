@@ -689,6 +689,41 @@
     if (retry2) retry2.disabled = !st.wrong.length;
   }
 
+  /* Deep links from the formula sheet: index.html?chapter=4,7&from=formulas
+     preselects the first of those chapters and says where the visit came
+     from, so "Practice this topic" lands on a filled-in setup card rather
+     than an empty one. */
+  function applyQuery() {
+    var params = new URLSearchParams(location.search);
+    var raw = params.get('chapter');
+    if (!raw) return;
+    var wanted = raw.split(',').map(function (n) { return Number(n); }).filter(function (n) { return CH[n]; });
+    if (!wanted.length) return;
+
+    var sel = $('chapter-select');
+    if (sel) {
+      sel.value = String(wanted[0]);
+      updateMatchCount();
+    }
+
+    var setup = document.querySelector('.setup-card') || $('chapter-select');
+    if (setup) setup.scrollIntoView({ block: 'center', behavior: 'auto' });
+
+    var host = document.querySelector('.setup-card');
+    if (!host) return;
+    var note = document.createElement('p');
+    note.className = 'deep-link-note';
+    note.setAttribute('role', 'status');
+    var names = wanted.map(function (n) { return CH[n].name; });
+    note.textContent = 'From the formula sheet: ' + names.join(' · ') +
+      '. The chapter is filled in below — set a length and start.' +
+      (wanted.length > 1 ? ' The other chapters are in the dropdown.' : '');
+    note.style.cssText = 'margin:0 0 14px;padding:10px 12px;border:1px solid var(--accent-border);' +
+      'border-radius:10px;background:var(--accent-soft);color:var(--ink-secondary);' +
+      'font:500 13px/1.5 Inter,system-ui,sans-serif;';
+    host.insertBefore(note, host.firstChild);
+  }
+
   function buildChapterSelect() {
     var sel = $('chapter-select');
     sel.innerHTML = MAN.chapters.map(function (c) {
@@ -973,6 +1008,7 @@
         wire();
         setMode('chapter');
         refreshLobby();
+        applyQuery();
       })
       .catch(function (e) {
         var desc = $('mode-desc');
