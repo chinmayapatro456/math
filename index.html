@@ -31,6 +31,7 @@
   <link rel="stylesheet" href="assets/css/prelims.css">
   <link rel="stylesheet" href="assets/css/csat.css">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/css/refresh.css?v=1">
   <link rel="stylesheet" href="assets/css/print.css" media="print">
 </head>
 <body class="page-prelims">
@@ -114,41 +115,51 @@
   </nav>
 
   <main id="main-content">
-    <section class="page-header">
+    <section class="page-header hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Paper II · Quantitative Aptitude &amp; Data Interpretation</span>
+          <h1><span class="accent">CSAT</span> Maths</h1>
+          <p class="lead">
+            74,079 questions across 25 chapters of the CSAT maths syllabus — from the number
+            system to statistics and data interpretation. Drill one chapter, mix them up, or sit
+            a timed 80-question paper. Every question carries its answer key; the working is
+            left to you.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#practice">Start practising</a>
+            <a class="btn btn-secondary" href="./formulas/index.html">Formula sheet</a>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="The bank at a glance">
+          <div class="hero-stats" aria-live="polite">
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="total-badge">74,079</span>
+              <span class="hero-stat-label">questions</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="chapter-badge">25</span>
+              <span class="hero-stat-label">chapters</span>
+            </div>
+            <div class="hero-stat">
+              <span class="hero-stat-value" id="attempt-badge">0</span>
+              <span class="hero-stat-label">attempts</span>
+            </div>
+          </div>
+          <p class="hero-panel-note">
+            The key on every question, no worked solutions. Progress stays in this browser.
+          </p>
+        </aside>
+      </div>
+
       <div class="container">
-        <span class="stage-emblem" aria-hidden="true">
-          <svg viewBox="0 0 96 96" fill="none" stroke="currentColor" stroke-width="2.4"
-               stroke-linecap="round" stroke-linejoin="round" data-draw-svg focusable="false">
-            <path data-draw-path d="M48 20a7 7 0 1 0 0 .1"></path>
-            <path data-draw-path d="M43 26 26 76"></path>
-            <path data-draw-path d="M53 26 70 76"></path>
-            <path data-draw-path d="M31 62h34"></path>
-            <path data-draw-path d="M18 84h60"></path>
-          </svg>
-        </span>
-        <span class="eyebrow">Paper II · Quantitative Aptitude &amp; Data Interpretation</span>
-        <h1><span class="accent">CSAT Maths</span></h1>
-        <p class="lead">
-          74,079 questions across 25 chapters of the CSAT maths syllabus — from the number
-          system to statistics and data interpretation. Drill one chapter, mix them up, or sit
-          a timed 80-question paper. Every question carries its answer key; the working is left
-          to you.
-        </p>
-
-        <div class="prelims-badges" aria-live="polite">
-          <span class="tag tag--accent" id="total-badge">74,079 questions</span>
-          <span class="tag tag--sky" id="chapter-badge">25 chapters</span>
-          <span class="tag tag--sage" id="attempt-badge">0 attempts</span>
-        </div>
-
-        <div class="notice notice--callout">
-          <span class="notice-body">
-            <strong>Marking:</strong> +2.5 for a correct answer, −0.83 for a wrong one, 0 for a
-            skip — the CSAT paper is 80 questions for 200 marks and qualifies at 33%. Each
-            question shows the stem, its options and, when you reveal it, the key. The
-            working is yours to do. Progress is saved in this browser only.
-          </span>
-        </div>
+        <ul class="mark-strip" aria-label="Marking scheme">
+          <li><b>+2.5</b> correct</li>
+          <li><b>−0.83</b> wrong</li>
+          <li><b>0</b> skipped</li>
+          <li class="mark-strip-note">80 questions · 200 marks · qualifies at 33%</li>
+        </ul>
       </div>
     </section>
 

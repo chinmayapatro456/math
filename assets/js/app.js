@@ -165,6 +165,7 @@
     $('view-lobby').hidden = true;
     $('view-results').hidden = true;
     $('view-quiz').hidden = false;
+    document.body.classList.remove('is-results');
     document.body.classList.add('in-session');
     $('mode-label').textContent = cfg.label;
     $('timer-track').hidden = !cfg.limitSec;
@@ -515,6 +516,7 @@
     $('view-lobby').hidden = true;
     $('view-results').hidden = false;
     document.body.classList.remove('in-session');
+    document.body.classList.add('is-results');
     $('results-title').textContent = r.label + ' — ' + r.total + ' questions';
     window.scrollTo({ top: 0, behavior: 'smooth' });
 
@@ -645,7 +647,7 @@
 
     var n = st.attempts.length;
     var badge = $('attempt-badge');
-    if (badge) badge.textContent = n + (n === 1 ? ' attempt' : ' attempts');
+    if (badge) badge.textContent = String(n);
 
     var accEl = $('accuracy-list');
     if (accEl) {
@@ -701,16 +703,20 @@
     grid.innerHTML = MAN.chapters.map(function (c) {
       var s = st.chapterStats[c.num];
       var pct = s && s.attempted ? Math.round((s.correct / s.attempted) * 100) : 0;
+      var tag = c.cat === 'Advance' ? 'advance' : 'arithmetic';
       return (
         '<button type="button" class="chapter-card" data-chapter="' + c.num + '">' +
-          '<span class="chapter-card-num">Chapter ' + c.num + ' · ' + esc(c.cat) + '</span>' +
-          '<span class="chapter-card-name">' + esc(c.name) + '</span>' +
-          (pct ? '<span class="chapter-card-bar"><span style="width:' + pct + '%"></span></span>' : '') +
-          '<span class="chapter-card-foot">' +
-            '<span class="chapter-card-count">' + c.count.toLocaleString('en-IN') + ' questions' +
-              (pct ? ' · ' + pct + '%' : '') + '</span>' +
-            '<span class="chapter-card-go">Start →</span>' +
+          '<span class="chapter-card-top">' +
+            '<span class="chapter-badge">' + (c.num < 10 ? '0' + c.num : c.num) + '</span>' +
+            '<span class="chapter-tag chapter-tag--' + tag + '">' + esc(c.cat) + '</span>' +
           '</span>' +
+          '<span class="chapter-card-name">' + esc(c.name) + '</span>' +
+          '<span class="chapter-card-foot">' +
+            '<span class="chapter-card-count">' + c.count.toLocaleString('en-IN') + ' questions</span>' +
+            '<span class="chapter-card-go">Start <span aria-hidden="true">→</span></span>' +
+          '</span>' +
+          (pct ? '<span class="chapter-card-bar" aria-hidden="true"><span style="width:' + pct + '%"></span></span>' +
+            '<span class="chapter-card-score">' + pct + '% right so far</span>' : '') +
         '</button>'
       );
     }).join('');
@@ -796,6 +802,7 @@
     stopTimer();
     session = null;
     document.body.classList.remove('in-session');
+    document.body.classList.remove('is-results');
     $('view-quiz').hidden = true;
     $('view-results').hidden = true;
     $('view-lobby').hidden = false;
@@ -957,8 +964,8 @@
           return { num: c.num, cum: cum };
         });
 
-        $('total-badge').textContent = man.total.toLocaleString('en-IN') + ' questions';
-        $('chapter-badge').textContent = man.chapters.length + ' chapters';
+        $('total-badge').textContent = man.total.toLocaleString('en-IN');
+        $('chapter-badge').textContent = String(man.chapters.length);
 
         buildChapterSelect();
         buildChapterGrid();
