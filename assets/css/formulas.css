@@ -410,3 +410,270 @@
     break-after: avoid;
   }
 }
+
+/* ==========================================================================
+   Rail + sheet layout (redesign)
+   The rail is a table of contents that stays put while the sheet scrolls; the
+   sheet keeps the width it had. Below 1080px the rail is dropped and the chip
+   row in the sticky bar does the same job.
+   ========================================================================== */
+
+.math-layout {
+  display: block;
+}
+
+@media (min-width: 1080px) {
+  .math-layout {
+    display: grid;
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: var(--space-10);
+    align-items: start;
+  }
+
+  .math-rail {
+    position: sticky;
+    top: calc(var(--nav-height) + 104px);
+    max-height: calc(100vh - var(--nav-height) - 128px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding-right: var(--space-2);
+  }
+}
+
+.math-rail {
+  display: none;
+}
+
+@media (min-width: 1080px) {
+  .math-rail {
+    display: block;
+  }
+}
+
+.math-rail-title {
+  margin: 0 0 var(--space-3);
+  font-family: var(--font-mono);
+  font-size: var(--text-eyebrow);
+  letter-spacing: var(--tracking-wide);
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.math-rail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-left: 1px solid var(--border-subtle);
+}
+
+.math-rail-link {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 6px 0 6px var(--space-3);
+  margin-left: -1px;
+  border-left: 2px solid transparent;
+  font-size: var(--text-sm);
+  line-height: 1.3;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.math-rail-link:hover {
+  color: var(--ink-primary);
+  border-left-color: var(--border-warm);
+}
+
+.math-rail-link[aria-current="true"] {
+  color: var(--accent-ink);
+  border-left-color: var(--accent);
+  font-weight: 600;
+}
+
+.math-rail-count {
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  flex: none;
+}
+
+.math-rail-hint {
+  margin: var(--space-4) 0 0;
+  padding-left: var(--space-3);
+  font-size: var(--text-xs);
+  color: var(--ink-muted);
+  line-height: 1.6;
+}
+
+/* The chip row repeats the rail on narrow screens only. */
+@media (min-width: 1080px) {
+  .math-chips {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   Card head: name, anchor, copy
+   ========================================================================== */
+
+.math-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.math-card-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-out);
+}
+
+.math-card:hover .math-card-actions,
+.math-card:focus-within .math-card-actions {
+  opacity: 1;
+}
+
+@media (hover: none) {
+  .math-card-actions {
+    opacity: 1;
+  }
+}
+
+.math-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out);
+}
+
+.math-icon-btn:hover {
+  background: var(--bg-sand);
+  border-color: var(--border-warm);
+  color: var(--ink-primary);
+}
+
+.math-icon-btn:focus-visible {
+  outline: var(--focus-outline);
+  outline-offset: 2px;
+}
+
+.math-icon-btn.is-done {
+  border-color: var(--sage-border);
+  background: var(--sage-bg);
+  color: var(--sage-ink);
+}
+
+/* A card opened from a deep link gets one slow flash, then settles. */
+.math-card.is-target {
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* ==========================================================================
+   Search box extras: the "/" key cap and the clear button
+   ========================================================================== */
+
+.math-search-key {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  padding: 1px 6px;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--ink-muted);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+  pointer-events: none;
+}
+
+.math-search input::-webkit-search-cancel-button {
+  display: none;
+}
+
+.math-search-clear {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+
+.math-search-clear svg {
+  position: static;
+  width: 14px;
+  height: 14px;
+  transform: none;
+}
+
+.math-search-clear:hover {
+  background: var(--bg-sand);
+  color: var(--ink-primary);
+}
+
+/* With the clear button showing, the "/" cap would sit under it. */
+.math-search.is-filled .math-search-key {
+  display: none;
+}
+
+.math-search.is-filled .input {
+  padding-right: 40px;
+}
+
+/* Reduced motion: no transitions at all
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .math-rail-link,
+  .math-icon-btn,
+  .math-card-actions {
+    transition: none;
+  }
+}
+
+/* Print: no rail, no card actions
+   ========================================================================== */
+
+@media print {
+  .math-layout {
+    display: block;
+  }
+
+  .math-rail,
+  .math-card-actions {
+    display: none !important;
+  }
+}

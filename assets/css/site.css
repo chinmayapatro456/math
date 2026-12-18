@@ -185,62 +185,6 @@
   margin: 0 0 var(--space-3);
 }
 
-.q-solution {
-  margin-top: var(--space-4);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background: var(--bg-subtle);
-  overflow: hidden;
-}
-
-.q-solution > summary {
-  cursor: pointer;
-  padding: var(--space-3) var(--space-4);
-  font-family: var(--font-sans);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  color: var(--ink-secondary);
-  list-style: none;
-}
-
-.q-solution > summary::-webkit-details-marker { display: none; }
-
-.q-solution > summary::before {
-  content: "▸";
-  display: inline-block;
-  margin-right: 8px;
-  color: var(--accent-ink);
-  transition: transform var(--dur-fast) var(--ease-out);
-}
-
-.q-solution[open] > summary::before { transform: rotate(90deg); }
-
-.q-solution-body {
-  padding: 0 var(--space-4) var(--space-4);
-  border-top: 1px solid var(--border-subtle);
-  max-height: 52vh;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-.q-solution-body .md {
-  font-size: 1rem;
-  line-height: 1.58;
-  color: var(--ink-secondary);
-}
-
-/* A stray "####" in the source should not shout louder than the question */
-.q-solution-body .md h3,
-.q-solution-body .md h4,
-.review-solution .md h3,
-.review-solution .md h4 {
-  margin: var(--space-3) 0 var(--space-2);
-  font-family: var(--font-sans);
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: var(--ink-primary);
-}
-
 /* Loading skeleton — the chunk for this question is still on the wire */
 .q-skeleton {
   display: flex;
@@ -292,23 +236,6 @@
   background: var(--danger-ink);
   border-color: var(--danger-ink);
   color: #FFFFFF;
-}
-
-/* A long solution in a review card */
-.review-solution {
-  margin-top: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--border-subtle);
-}
-
-.review-solution .md {
-  font-size: 0.98rem;
-  line-height: 1.55;
-  color: var(--ink-secondary);
-}
-
-.review-solution .md img {
-  max-width: min(100%, 380px);
 }
 
 /* Mock paper chooser row */

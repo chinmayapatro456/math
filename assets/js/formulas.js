@@ -5,9 +5,10 @@
 
    Sections
      1. Small helpers
-     2. Rendering the sheet
-     3. Filters (topic chips, search, example toggle)
-     4. Boot
+     2. Rendering the sheet (rail, chips, cards)
+     3. Filters (topic, search, examples)
+     4. Reading aids (copy, deep links, scrollspy, keys)
+     5. Boot
    ========================================================================== */
 
 (function () {
@@ -49,6 +50,12 @@
       .trim();
   }
 
+  function slug(value) {
+    return normalise(value)
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
   /* ---------------------------------------------------------------------- */
   /* 2. Rendering                                                           */
   /* ---------------------------------------------------------------------- */
@@ -58,13 +65,18 @@
   var empty = document.querySelector('[data-math-empty]');
   var countOut = document.querySelector('[data-math-count]');
   var chipList = document.querySelector('[data-math-chips]');
+  var railList = document.querySelector('[data-math-rail]');
+  var searchWrap = document.querySelector('.math-search');
   var searchInput = document.querySelector('[data-math-search]');
+  var clearButton = document.querySelector('[data-math-clear]');
   var exampleToggle = document.querySelector('[data-math-examples]');
   var printButton = document.querySelector('[data-math-print]');
 
   /* Index of every rendered card, so filtering never touches the DOM's
      structure again — it only flips a hidden flag. */
   var cards = [];
+  var railLinks = {};
+  var totalFormulas = 0;
 
   function buildExample(example) {
     var wrap = el('div', 'math-example');
@@ -85,10 +97,41 @@
     return wrap;
   }
 
-  function buildCard(item, topic) {
+  function copyText(item) {
+    var probe = document.createElement('div');
+    probe.innerHTML = item.formula;
+    return item.name + '\n' + (probe.textContent || '').replace(/\s+/g, ' ').trim();
+  }
+
+  function buildCard(item, topic, id) {
     var card = el('article', 'math-card');
-    card.appendChild(el('h3', '', item.name));
-    card.appendChild(html(el('p', 'math-formula'), item.formula));
+    card.id = id;
+
+    var head = el('div', 'math-card-head');
+    head.appendChild(el('h3', '', item.name));
+
+    var actions = el('div', 'math-card-actions');
+
+    var anchor = el('a', 'math-icon-btn', '#');
+    anchor.href = '#' + id;
+    anchor.setAttribute('aria-label', 'Link to ' + item.name);
+    anchor.title = 'Link to this formula';
+    actions.appendChild(anchor);
+
+    var copy = el('button', 'math-icon-btn', 'Copy');
+    copy.type = 'button';
+    copy.setAttribute('aria-label', 'Copy ' + item.name);
+    copy.title = 'Copy this formula';
+    copy.addEventListener('click', function () {
+      copyFormula(copy, copyText(item));
+    });
+    actions.appendChild(copy);
+
+    head.appendChild(actions);
+    card.appendChild(head);
+
+    var formula = html(el('p', 'math-formula'), item.formula);
+    card.appendChild(formula);
     if (item.note) card.appendChild(el('p', 'math-note', item.note));
     if (item.example) card.appendChild(buildExample(item.example));
 
@@ -104,7 +147,8 @@
       ].join(' ')
     );
 
-    cards.push({ node: card, topic: topic.id, text: haystack });
+    cards.push({ node: card, topic: topic.id, text: haystack, formula: plain(item.formula) });
+    totalFormulas++;
     return card;
   }
 
@@ -123,7 +167,7 @@
 
     var grid = el('div', 'math-grid');
     topic.formulas.forEach(function (item) {
-      grid.appendChild(buildCard(item, topic));
+      grid.appendChild(buildCard(item, topic, topic.id + '/' + slug(item.name)));
     });
     section.appendChild(grid);
 
@@ -139,6 +183,7 @@
   }
 
   function renderChips() {
+    if (!chipList) return;
     var all = el('li');
     all.appendChild(makeChip('All topics', 'all'));
     chipList.appendChild(all);
@@ -147,6 +192,25 @@
       var li = el('li');
       li.appendChild(makeChip(topic.title, topic.id));
       chipList.appendChild(li);
+    });
+  }
+
+  function renderRail() {
+    if (!railList) return;
+    DATA.topics.forEach(function (topic) {
+      var li = el('li');
+      var link = el('a', 'math-rail-link');
+      link.href = '#' + topic.id;
+      link.appendChild(el('span', '', topic.title));
+      link.appendChild(el('span', 'math-rail-count', String(topic.formulas.length)));
+      link.addEventListener('click', function () {
+        activeTopic = 'all';
+        syncChips();
+        applyFilters();
+      });
+      li.appendChild(link);
+      railList.appendChild(li);
+      railLinks[topic.id] = link;
     });
   }
 
@@ -171,6 +235,7 @@
   var query = '';
 
   function syncChips() {
+    if (!chipList) return;
     var buttons = chipList.querySelectorAll('[data-topic-chip]');
     for (var i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute(
@@ -195,19 +260,24 @@
     DATA.topics.forEach(function (topic) {
       var section = document.getElementById(topic.id);
       if (!section) return;
-      var any = cards.some(function (card) {
-        return card.topic === topic.id && !card.node.hidden;
+      var count = 0;
+      cards.forEach(function (card) {
+        if (card.topic === topic.id && !card.node.hidden) count++;
       });
-      section.hidden = !any;
+      section.hidden = count === 0;
+      if (railLinks[topic.id]) railLinks[topic.id].parentNode.hidden = count === 0;
     });
 
     if (countOut) {
-      countOut.textContent =
-        shown === 0
-          ? 'No formula matches'
-          : shown + (shown === 1 ? ' formula' : ' formulas') + ' shown';
+      countOut.textContent = shown === 0
+        ? 'No formula matches'
+        : shown === totalFormulas
+          ? totalFormulas + ' formulas'
+          : shown + ' of ' + totalFormulas + ' formulas';
     }
     if (empty) empty.hidden = shown !== 0;
+    if (searchWrap) searchWrap.classList.toggle('is-filled', !!query);
+    if (clearButton) clearButton.hidden = !query;
   }
 
   function setExamples(show) {
@@ -218,8 +288,111 @@
     }
   }
 
+  function setQuery(value) {
+    if (!searchInput) return;
+    searchInput.value = value;
+    query = normalise(value);
+    applyFilters();
+  }
+
   /* ---------------------------------------------------------------------- */
-  /* 4. Boot                                                                */
+  /* 4. Reading aids                                                        */
+  /* ---------------------------------------------------------------------- */
+
+  function copyFormula(button, text) {
+    var done = function (ok) {
+      button.textContent = ok ? 'Copied' : 'Press ⌘C';
+      button.classList.toggle('is-done', ok);
+      window.setTimeout(function () {
+        button.textContent = 'Copy';
+        button.classList.remove('is-done');
+      }, 1600);
+    };
+
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); },
+        function () { done(false); });
+      return;
+    }
+
+    /* Older browsers and http:// pages: a hidden textarea still works. */
+    var box = el('textarea');
+    box.value = text;
+    box.setAttribute('readonly', '');
+    box.style.cssText = 'position:fixed;top:-1000px;left:-1000px;';
+    document.body.appendChild(box);
+    box.select();
+    var ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) { ok = false; }
+    document.body.removeChild(box);
+    done(ok);
+  }
+
+  /* Deep links: #topic opens a topic, #topic/formula-name opens the exact card. */
+  function openHash() {
+    var hash = location.hash.slice(1);
+    if (!hash) return;
+    var parts = hash.split('/');
+    var section = document.getElementById(parts[0]);
+    if (!section) return;
+
+    if (parts.length === 1) {
+      section.scrollIntoView({ block: 'start' });
+      return;
+    }
+
+    var card = document.getElementById(hash);
+    if (!card) {
+      section.scrollIntoView({ block: 'start' });
+      return;
+    }
+    card.scrollIntoView({ block: 'center' });
+    card.classList.add('is-target');
+    window.setTimeout(function () { card.classList.remove('is-target'); }, 2400);
+  }
+
+  /* Scrollspy: whichever topic's heading last passed under the sticky bar is
+     the one the rail marks. Cheaper and steadier than an observer for a list
+     this long. */
+  function spy() {
+    if (!railList) return;
+    var sections = DATA.topics
+      .map(function (topic) { return document.getElementById(topic.id); })
+      .filter(Boolean);
+    var line = 0;
+    var current = null;
+
+    function update() {
+      var offset = window.scrollY + 180;
+      var found = null;
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].hidden) continue;
+        if (sections[i].offsetTop <= offset) found = sections[i].id;
+      }
+      if (!found && sections.length) found = sections[0].id;
+      if (found === current) return;
+      current = found;
+      Object.keys(railLinks).forEach(function (id) {
+        if (id === current) railLinks[id].setAttribute('aria-current', 'true');
+        else railLinks[id].removeAttribute('aria-current');
+      });
+    }
+
+    function onScroll() {
+      if (line) return;
+      line = window.requestAnimationFrame(function () {
+        line = 0;
+        update();
+      });
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    update();
+  }
+
+  /* ---------------------------------------------------------------------- */
+  /* 5. Boot                                                                */
   /* ---------------------------------------------------------------------- */
 
   function boot() {
@@ -227,10 +400,9 @@
 
     renderSheet();
     renderChips();
+    renderRail();
     applyFilters();
 
-    /* Live counts in the header: formulas, worked examples, topics. */
-    var totalFormulas = cards.length;
     var totalExamples = 0;
     DATA.topics.forEach(function (topic) {
       topic.formulas.forEach(function (item) {
@@ -249,27 +421,23 @@
       searchInput.addEventListener('input', function () {
         window.clearTimeout(timer);
         timer = window.setTimeout(function () {
-          query = normalise(searchInput.value);
-          applyFilters();
+          setQuery(searchInput.value);
         }, 90);
       });
 
       /* Escape clears the box without reaching for the mouse. */
       searchInput.addEventListener('keydown', function (event) {
         if (event.key === 'Escape') {
-          searchInput.value = '';
-          query = '';
-          applyFilters();
+          event.preventDefault();
+          setQuery('');
         }
       });
+    }
 
-      /* "/" jumps to the search box, the way a reference sheet should. */
-      document.addEventListener('keydown', function (event) {
-        if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
-        var tag = (document.activeElement && document.activeElement.tagName) || '';
-        if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-        event.preventDefault();
-        searchInput.focus();
+    if (clearButton) {
+      clearButton.addEventListener('click', function () {
+        setQuery('');
+        if (searchInput) searchInput.focus();
       });
     }
 
@@ -286,16 +454,24 @@
       });
     }
 
-    /* A deep link such as /math/#geometry lands with the sticky bar over the
-       heading, so re-align once the sections exist. */
-    if (location.hash.length > 1) {
-      var target = document.getElementById(location.hash.slice(1));
-      if (target) {
-        window.requestAnimationFrame(function () {
-          target.scrollIntoView({ block: 'start' });
-        });
+    /* Keys: "/" jumps to the search box, "t" flips the examples. */
+    document.addEventListener('keydown', function (event) {
+      if (event.metaKey || event.ctrlKey || event.altKey) return;
+      var tag = (document.activeElement && document.activeElement.tagName) || '';
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+      if (event.key === '/') {
+        event.preventDefault();
+        if (searchInput) searchInput.focus();
+      } else if (event.key === 't' || event.key === 'T') {
+        event.preventDefault();
+        setExamples(page.classList.contains('is-examples-hidden'));
       }
-    }
+    });
+
+    window.addEventListener('hashchange', openHash);
+    openHash();
+    spy();
   }
 
   if (document.readyState === 'loading') {

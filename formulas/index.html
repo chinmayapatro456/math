@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="CSAT maths formulas — 91 quantitative-aptitude formulas and shortcuts with a worked example each, from divisibility and percentages to geometry, mensuration and clocks.">
+  <meta name="description" content="CSAT maths formulas — 155 quantitative-aptitude formulas and shortcuts in 17 topics, each with a worked example: divisibility, percentages, interest, work, algebra, trigonometry, coordinate geometry, mensuration and clocks.">
   <title>Formulas — CSAT Maths</title>
   <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
   <link rel="canonical" href="https://chinmayapatro456.github.io/math/formulas/">
@@ -11,7 +11,7 @@
   <meta name="theme-color" content="#16130F" media="(prefers-color-scheme: dark)">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Formulas — CSAT Maths">
-  <meta property="og:description" content="CSAT maths formulas — 91 quantitative-aptitude formulas and shortcuts with a worked example each, from divisibility and percentages to geometry, mensuration and clocks.">
+  <meta property="og:description" content="155 CSAT maths formulas in 17 topics, each with a worked example. Searchable, printable, one page.">
   <meta property="og:url" content="https://chinmayapatro456.github.io/math/formulas/">
 
   <script>
@@ -56,7 +56,6 @@
         <ul class="nav-links">
           <li><a class="nav-link" href="../index.html">Practice</a></li>
           <li><a class="nav-link" href="../formulas/index.html" aria-current="page">Formulas</a></li>
-          <li><a class="nav-link" href="../model-questions/index.html">Model questions</a></li>
         </ul>
       </nav>
 
@@ -102,7 +101,6 @@
     <ul class="nav-drawer-list">
       <li><a class="nav-link" href="../index.html">Practice</a></li>
       <li><a class="nav-link" href="../formulas/index.html" aria-current="page">Formulas</a></li>
-      <li><a class="nav-link" href="../model-questions/index.html">Model questions</a></li>
     </ul>
   </nav>
 
@@ -125,16 +123,16 @@
         <h1>Maths <span class="accent">formulas</span></h1>
         <p class="lead">
           Every quantitative-aptitude formula I keep forgetting, on one page, each with a
-          worked example solved the way it has to be solved in the exam hall. Search it,
-          print it, or read one topic the night before a paper — then take it to the
-          <a href="../model-questions/index.html">27,083 model questions</a> or the
-          <a href="../index.html">50,445-question practice bank</a> and see whether it holds.
+          worked example solved the way it has to be solved in the exam hall. Jump to a topic
+          from the rail, search with <kbd>/</kbd>, copy one formula, or print the whole sheet —
+          then take it to the <a href="../index.html">70,380-question practice bank</a> and see
+          whether it holds.
         </p>
 
         <ul class="math-stats">
-          <li><b data-math-total-topics>14</b> topics</li>
-          <li><b data-math-total-formulas>91</b> formulas</li>
-          <li><b data-math-total-examples>91</b> worked examples</li>
+          <li><b data-math-total-topics>17</b> topics</li>
+          <li><b data-math-total-formulas>155</b> formulas</li>
+          <li><b data-math-total-examples>155</b> worked examples</li>
           <li>checked against the arithmetic</li>
         </ul>
       </div>
@@ -157,10 +155,17 @@
             spellcheck="false"
             data-math-search
           >
+          <kbd class="math-search-key" aria-hidden="true">/</kbd>
+          <button type="button" class="math-search-clear" data-math-clear aria-label="Clear the search" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+            </svg>
+          </button>
         </div>
 
         <div class="math-controls-meta">
-          <span data-math-count role="status" aria-live="polite">91 formulas shown</span>
+          <span data-math-count role="status" aria-live="polite">155 formulas</span>
           <button type="button" class="btn btn-secondary btn-sm" data-math-examples aria-pressed="true">Hide worked examples</button>
           <button type="button" class="btn btn-secondary btn-sm" data-math-print>Print</button>
         </div>
@@ -170,24 +175,31 @@
     </div>
 
     <section class="section" aria-label="The formula sheet">
-      <div class="container">
-        <div data-math-sheet></div>
+      <div class="container math-layout">
+        <aside class="math-rail" aria-label="Topics on this sheet">
+          <p class="math-rail-title">Topics</p>
+          <ol class="math-rail-list" data-math-rail></ol>
+          <p class="math-rail-hint">
+            <kbd>/</kbd> search · <kbd>Esc</kbd> clear · <kbd>T</kbd> examples
+          </p>
+        </aside>
 
-        <p class="math-empty" data-math-empty hidden>
-          <strong>No formula matches that search.</strong>
-          Try a shorter word — “interest”, “chord”, “discount” — or clear the box to see all
-          <span data-math-total-formulas>91</span> again.
-        </p>
+        <div class="math-body">
+          <div data-math-sheet></div>
 
-        <p class="math-foot">
-          Formulas are standard school-level results, written out the way the CSAT asks
-          for them; nothing here is UPSC material. The 27,083 model questions above are
-          where a formula earns its marks — and the
-          <a href="../csat-practice/index.html">CSAT question bank</a>
-          (<a href="../csat-practice/index.html">1,270 UPSC questions from 2011 to 2026</a>)
-          is where UPSC's own wording gets tested. Last revised
-          <time datetime="2026-12-15">15 December 2026</time>.
-        </p>
+          <p class="math-empty" data-math-empty hidden>
+            <strong>No formula matches that search.</strong>
+            Try a shorter word — “interest”, “chord”, “discount” — or clear the box to see all
+            <span data-math-total-formulas>155</span> again.
+          </p>
+
+          <p class="math-foot">
+            Formulas are standard school-level results, written out the way the CSAT asks
+            for them; nothing here is UPSC material. The question bank on the practice page is
+            where a formula earns its marks. Last revised
+            <time datetime="2026-12-18">18 December 2026</time>.
+          </p>
+        </div>
       </div>
     </section>
   </main>
@@ -199,7 +211,6 @@
         <ul class="footer-links">
           <li><a href="../index.html">Practice</a></li>
           <li><a href="../formulas/index.html" aria-current="page">Formulas</a></li>
-          <li><a href="../model-questions/index.html">Model questions</a></li>
         </ul>
       </div>
       <p class="footer-disclaimer">

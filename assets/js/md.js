@@ -1,5 +1,5 @@
 /* ==========================================================================
-   md.js — a small Markdown renderer for question stems and solutions.
+   md.js — a small Markdown renderer for question stems, options and notes.
    Covers exactly what the question bank uses: paragraphs, bold, italics,
    inline code, links, images, ordered and unordered lists, tables and rules.
    No dependencies, no LaTeX: the source already uses Unicode maths.
@@ -84,7 +84,7 @@
         continue;
       }
 
-      /* Lists — the source uses them heavily inside solutions. */
+      /* Lists — some stems arrive as bulleted or numbered items. */
       var bullet = /^\s*[-*+]\s+(.*)$/;
       var numbered = /^\s*\d+[.)]\s+(.*)$/;
 

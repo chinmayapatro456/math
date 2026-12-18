@@ -337,7 +337,7 @@
       return (
         '<button type="button" class="' + cls + '" data-opt="' + idx + '" role="radio" ' +
         'aria-checked="' + (chosen === idx) + '">' +
-        '<span class="option-key">' + 'ABCD'.charAt(idx) + '</span>' +
+        '<span class="option-key">' + 'ABCDE'.charAt(idx) + '</span>' +
         '<span class="option-text">' + mdi(text) + '</span>' +
         '</button>'
       );
@@ -350,24 +350,10 @@
       var right = chosen === q.a;
       fb.className = 'q-feedback ' + (right ? 'is-correct' : 'is-wrong');
       fb.textContent = right
-        ? 'Correct — key ' + 'ABCD'.charAt(q.a) + '.'
-        : 'Not quite. Key is ' + 'ABCD'.charAt(q.a) + '.';
+        ? 'Correct — key ' + 'ABCDE'.charAt(q.a) + '.'
+        : 'Not quite. Key is ' + 'ABCDE'.charAt(q.a) + '.';
     } else {
       fb.hidden = true;
-    }
-
-    /* The solution sits under the options once the answer is revealed. */
-    var existing = document.getElementById('solution-panel');
-    if (existing) existing.remove();
-    if (revealed && q.s) {
-      var wrap = document.createElement('details');
-      wrap.id = 'solution-panel';
-      wrap.className = 'q-solution';
-      wrap.open = true;
-      wrap.innerHTML =
-        '<summary>Solution</summary>' +
-        '<div class="q-solution-body"><div class="md">' + md(q.s) + '</div></div>';
-      $('q-options').after(wrap);
     }
 
     var flagged = !!session.flagged[i];
@@ -637,7 +623,7 @@
           var cls = 'review-opt';
           if (idx === q.a) cls += ' is-right-key';
           else if (idx === rec.given && rec.outcome === 'wrong') cls += ' is-user-wrong';
-          return '<li class="' + cls + '"><strong>' + 'ABCD'.charAt(idx) + '.</strong> ' + mdi(text) + '</li>';
+          return '<li class="' + cls + '"><strong>' + 'ABCDE'.charAt(idx) + '.</strong> ' + mdi(text) + '</li>';
         }).join('');
 
         slot.innerHTML =
@@ -651,7 +637,6 @@
             (q.src ? '<p class="q-source">' + esc(q.src) + '</p>' : '') +
             '<div class="md q-stem" style="margin-top:0.5rem">' + md(q.q) + '</div>' +
             '<ul class="review-options">' + opts + '</ul>' +
-            (q.s ? '<div class="review-solution"><div class="md">' + md(q.s) + '</div></div>' : '') +
           '</article>';
       });
     });
@@ -760,12 +745,13 @@
 
     if (mode === 'chapter') {
       desc.textContent = 'Pick a chapter and a length. Questions come in random order from the ' +
-        'whole chapter, so two sessions on the same chapter rarely repeat.';
+        'whole chapter, so two sessions on the same chapter rarely repeat. You get the stem, ' +
+        'the options and the key — no worked solution.';
       $('start-btn').textContent = 'Start chapter';
       updateMatchCount();
     } else if (mode === 'mixed') {
-      desc.textContent = 'Questions drawn across all 20 chapters, weighted by how large each ' +
-        'chapter is — the closest thing to the paper itself without the clock.';
+      desc.textContent = 'Questions drawn across all ' + MAN.chapters.length + ' chapters, weighted by how ' +
+        'large each chapter is — the closest thing to the paper itself without the clock.';
       $('start-btn').textContent = 'Start mixed set';
       updateMatchCount();
     } else {
@@ -937,9 +923,9 @@
       if (tag === 'input' || tag === 'select' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
 
       var k = e.key.toLowerCase();
-      if (k === 'a' || k === 'b' || k === 'c' || k === 'd') {
+      if (k === 'a' || k === 'b' || k === 'c' || k === 'd' || k === 'e') {
         e.preventDefault();
-        selectOption('abcd'.indexOf(k));
+        selectOption('abcde'.indexOf(k));
       } else if (k === '1' || k === '2' || k === '3' || k === '4') {
         e.preventDefault();
         selectOption(Number(k) - 1);
