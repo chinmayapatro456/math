@@ -367,3 +367,232 @@
     display: none !important;
   }
 }
+
+/* ==========================================================================
+   Formulas sheet — A4, two columns, one topic per page
+   Named @page rules give each topic its own running header; the build adds
+   `page: t-<topic>` to every section and one @page rule per topic.
+   ========================================================================== */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 16mm 11mm 15mm;
+    @top-left {
+      content: "CSAT maths formulas";
+      font: 8pt "Inter", sans-serif;
+      color: #555;
+    }
+    @top-right {
+      font: 8pt "Inter", sans-serif;
+      color: #555;
+    }
+    @bottom-left {
+      content: "chinmayapatro456.github.io/math/formulas/";
+      font: 7.5pt "Inter", sans-serif;
+      color: #666;
+    }
+    @bottom-right {
+      content: "Page " counter(page) " of " counter(pages);
+      font: 8pt "Inter", sans-serif;
+      color: #555;
+    }
+  }
+
+  html,
+  body.page-formulas {
+    font-size: 9.5pt;
+    background: #FFFFFF !important;
+    color: #000000 !important;
+  }
+
+  /* strip every screen-only control */
+  .page-formulas .page-header .eyebrow,
+  .page-formulas .page-header .lead,
+  .page-formulas .math-stats,
+  .page-formulas .hero-actions,
+  .page-formulas .icon-sprite,
+  .page-formulas .math-controls,
+  .page-formulas .math-rail,
+  .page-formulas .chip-bar,
+  .page-formulas .fc-foot,
+  .page-formulas .fc-diff,
+  .page-formulas .topic-tools,
+  .page-formulas .sheet-filter,
+  .page-formulas .math-empty,
+  .page-formulas .math-foot,
+  .page-formulas .formula-toast {
+    display: none !important;
+  }
+
+  .page-formulas .page-header {
+    padding: 0 0 4mm;
+    margin: 0;
+    border: 0;
+    background: none !important;
+  }
+
+  .page-formulas h1 {
+    font-size: 20pt;
+    margin: 0;
+    color: #000 !important;
+  }
+
+  .page-formulas .math-page,
+  .page-formulas .section,
+  .page-formulas .math-layout,
+  .page-formulas .math-body {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+    width: auto !important;
+  }
+
+  /* one topic per page, its name in the running header */
+  .page-formulas .topic {
+    break-before: page;
+    page-break-before: always;
+    border: 0;
+    padding: 0;
+    margin: 0;
+  }
+
+  .page-formulas .topic:first-of-type {
+    break-before: auto;
+    page-break-before: auto;
+  }
+
+  .page-formulas .topic-head {
+    margin: 0 0 3mm;
+    padding-bottom: 1.5mm;
+    border-bottom: 1.2pt solid #000;
+  }
+
+  .page-formulas .topic-eyebrow {
+    display: none;
+  }
+
+  .page-formulas .topic-title {
+    font-size: 14pt;
+    color: #000 !important;
+  }
+
+  .page-formulas .topic-prio {
+    border: 1px solid #666;
+    background: none !important;
+    color: #000 !important;
+    font-size: 7pt;
+  }
+
+  .page-formulas .topic-blurb {
+    font-size: 8.5pt;
+    color: #333 !important;
+    margin: 1.5mm 0 0;
+  }
+
+  /* two columns of cards, never split across a page */
+  .page-formulas .topic-cards {
+    column-count: 2;
+    column-gap: 7mm;
+    display: block;
+  }
+
+  .page-formulas .fc {
+    display: block;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    margin: 0 0 4mm;
+    padding: 2.5mm 3mm;
+    border: 0.6pt solid #999;
+    border-left-width: 2pt;
+    border-radius: 1mm;
+    background: #FFF !important;
+    box-shadow: none;
+    font-size: 8.5pt;
+  }
+
+  .page-formulas .fc[data-status="learning"] {
+    border-left-color: #000;
+  }
+
+  .page-formulas .fc-title {
+    font-size: 10pt;
+    color: #000 !important;
+  }
+
+  .page-formulas .fc-formula {
+    font-size: 9.5pt;
+    padding: 1.5mm 2mm;
+    border-left: 1.5pt solid #666;
+    background: #F2F2F2 !important;
+    color: #000 !important;
+    overflow: visible;
+  }
+
+  .page-formulas .fc-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+    font-size: 8pt;
+    color: #222 !important;
+  }
+
+  .page-formulas .fc-row-tag {
+    color: #000 !important;
+    font-size: 6.5pt;
+  }
+
+  .page-formulas .fc-row--trap,
+  .page-formulas .fc-row--short {
+    border-left: 1pt solid #999;
+  }
+
+  .page-formulas .fc-ex {
+    border-top: 0.5pt solid #CCC;
+  }
+
+  .page-formulas .fc-ex-summary {
+    min-height: 0;
+    padding: 1mm 0;
+  }
+
+  .page-formulas .fc-ex-summary::before {
+    content: none;
+  }
+
+  .page-formulas .fc-ex-q,
+  .page-formulas .fc-steps {
+    font-size: 8pt;
+    color: #222 !important;
+  }
+
+  .page-formulas .fc-answer {
+    border: 0.5pt solid #999;
+    background: #FFF !important;
+    color: #000 !important;
+    font-size: 8pt;
+  }
+
+  /* print modes */
+  .page-formulas .fc-ex-body {
+    display: none !important;
+  }
+
+  body.print-examples .page-formulas .fc-ex-body,
+  body.print-weak .page-formulas .fc-ex-body {
+    display: block !important;
+  }
+
+  body.print-formulas .page-formulas .fc-ex-body {
+    display: none !important;
+  }
+
+  /* weak list only: everything not marked Learning disappears */
+  body.print-weak .page-formulas .fc:not([data-status="learning"]) {
+    display: none !important;
+  }
+
+  body.print-weak .page-formulas .topic:not(:has(.fc[data-status="learning"])) {
+    display: none !important;
+  }
+}
