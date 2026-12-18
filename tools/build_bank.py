@@ -169,12 +169,38 @@ def write_json(path, obj):
         json.dump(obj, fh, ensure_ascii=False, separators=(',', ':'))
 
 
+def norm(text):
+    """Loose identity for a stem or an option: case, spacing and trailing
+    punctuation are ignored, nothing else is."""
+    text = (text or '').replace('\u200b', '').lower()
+    text = re.sub(r'\s+', ' ', text).strip()
+    return text.strip(' .,;:!?"\u201c\u201d\u2018\u2019\'`')
+
+
+def dedupe(questions):
+    """Drop questions that repeat an earlier one: same stem and same four
+    options (in any order). The first occurrence in source order is kept, so
+    positions stay stable for everything the site has already stored."""
+    seen = set()
+    kept = []
+    for q in questions:
+        key = (norm(q['stem']), tuple(sorted(norm(o) for o in q['opts'])))
+        if key in seen:
+            continue
+        seen.add(key)
+        kept.append(q)
+    return kept
+
+
 def main():
     if len(sys.argv) < 2:
         sys.exit('usage: python3 tools/build_bank.py <questions.md>')
 
     root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     chapters, questions = parse(sys.argv[1])
+    parsed = len(questions)
+    questions = dedupe(questions)
+    print('duplicates dropped: %d' % (parsed - len(questions)))
 
     by_chapter = {}
     for q in questions:

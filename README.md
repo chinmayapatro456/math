@@ -3,11 +3,11 @@
 A fast, distraction-free website for practising the mathematics and data-interpretation
 half of the UPSC CSAT (Paper II). Three pages, one design:
 
-- **Practice (`/`)** — **51,018 worked questions with full solutions across 20 chapters**,
+- **Practice (`/`)** — **50,445 worked questions with full solutions across 20 chapters**,
   taken as chapter drills, mixed sets, or a timed 80-question mock.
 - **Formulas (`/formulas/`)** — 91 quantitative-aptitude formulas across 14 topics, each
   with a worked example, searchable and printable.
-- **Model questions (`/model-questions/`)** — a second, separate bank: **27,640 mathematics
+- **Model questions (`/model-questions/`)** — a second, separate bank: **27,083 mathematics
   questions from SSC and RRB papers** in 16 chapters, drilled chapter by chapter or across
   the chapters you tick, with the key folded away and the source's working on demand.
 
@@ -43,27 +43,27 @@ Live at: `https://<username>.github.io/math/`
 
 | # | Chapter | Category | Questions |
 | ---: | :--- | :--- | ---: |
-| 1 | Number System | Arithmetic | 3,494 |
-| 2 | LCM and HCF | Arithmetic | 825 |
-| 3 | Simplification & Decimals | Arithmetic | 4,066 |
-| 4 | Percentage | Arithmetic | 2,021 |
-| 5 | Profit, Loss & Discount | Arithmetic | 5,609 |
-| 6 | Simple & Compound Interest | Arithmetic | 3,127 |
-| 7 | Ratio and Proportion | Arithmetic | 2,718 |
-| 8 | Partnership & Ages | Arithmetic | 2,241 |
-| 9 | Average | Arithmetic | 2,078 |
-| 10 | Time, Work & Pipes-Cisterns | Arithmetic | 3,269 |
-| 11 | Time, Speed & Distance, Trains & Boats | Arithmetic | 3,212 |
-| 12 | Mixture & Alligation | Arithmetic | 485 |
-| 13 | Algebra & Polynomials | Advance | 2,986 |
-| 14 | Geometry (Triangles & Circles) | Advance | 2,982 |
-| 15 | Mensuration 2D (Area & Perimeter) | Advance | 3,404 |
-| 16 | Mensuration 3D (Surface Area & Volume) | Advance | 1,548 |
-| 17 | Trigonometry & Identities | Advance | 2,363 |
+| 1 | Number System | Arithmetic | 3,435 |
+| 2 | LCM and HCF | Arithmetic | 813 |
+| 3 | Simplification & Decimals | Arithmetic | 3,993 |
+| 4 | Percentage | Arithmetic | 1,992 |
+| 5 | Profit, Loss & Discount | Arithmetic | 5,580 |
+| 6 | Simple & Compound Interest | Arithmetic | 3,113 |
+| 7 | Ratio and Proportion | Arithmetic | 2,699 |
+| 8 | Partnership & Ages | Arithmetic | 2,222 |
+| 9 | Average | Arithmetic | 2,058 |
+| 10 | Time, Work & Pipes-Cisterns | Arithmetic | 3,259 |
+| 11 | Time, Speed & Distance, Trains & Boats | Arithmetic | 3,188 |
+| 12 | Mixture & Alligation | Arithmetic | 472 |
+| 13 | Algebra & Polynomials | Advance | 2,948 |
+| 14 | Geometry (Triangles & Circles) | Advance | 2,936 |
+| 15 | Mensuration 2D (Area & Perimeter) | Advance | 3,381 |
+| 16 | Mensuration 3D (Surface Area & Volume) | Advance | 1,543 |
+| 17 | Trigonometry & Identities | Advance | 2,358 |
 | 18 | Heights and Distances | Advance | 252 |
-| 19 | Coordinate Geometry | Advance | 134 |
-| 20 | Statistics & Data Interpretation | Advance | 4,204 |
-| | **Total** | | **51,018** |
+| 19 | Coordinate Geometry | Advance | 132 |
+| 20 | Statistics & Data Interpretation | Advance | 4,071 |
+| | **Total** | | **50,445** |
 
 Every question carries four options, a key, a difficulty, the exam it came from, and a
 worked solution.
@@ -75,7 +75,7 @@ renderer takes any `![alt](url)` and shows it on a white plate.
 
 ## How the data loads
 
-51,018 questions with solutions is about 54 MB, which no phone should download to answer
+50,445 questions with solutions is about 54 MB, which no phone should download to answer
 twenty questions. So the bank is split and fetched on demand:
 
 ```
@@ -84,7 +84,7 @@ data/
 ├── q/
 │   ├── c1-1.json        # 250 questions, chapter 1, positions 1–250
 │   ├── c1-2.json
-│   └── ...              # 213 chunks in all
+│   └── ...              # 211 chunks in all
 └── mocks/
     ├── index.json
     └── mock-1.json      # a pre-sampled 80-question paper
@@ -130,8 +130,11 @@ The bank is generated from one Markdown file:
 python3 tools/build_bank.py path/to/rocketmath_questions_and_answers.md
 ```
 
-That rewrites `data/manifest.json`, all 213 chunks and the twelve mock papers, in about a
+That rewrites `data/manifest.json`, all 211 chunks and the twelve mock papers, in about a
 minute. Nothing else needs touching — the site reads whatever the manifest describes.
+
+Duplicates are dropped on the way in: a question whose stem and four options repeat an
+earlier one is skipped, and the first occurrence is kept, so positions stay put.
 
 ## Running locally
 
@@ -155,7 +158,7 @@ hosting.
 ```
 index.html                 the practice app: lobby, quiz and results views
 formulas/index.html        the formula sheet
-model-questions/index.html the 27,640-question drill
+model-questions/index.html the 27,083-question drill
 assets/css/                tokens, base, quiz components, site-specific styles
 assets/css/formulas.css    the sheet's own shapes (search bar, topic cards)
 assets/css/model.css       the model-questions page (chapter chips, folded solution)
@@ -189,8 +192,8 @@ requests on the site, made only by the questions that carry one.
 
 ## Credits
 
-Practice bank: Rocket Math practice set (51,018 questions, 20 chapters), with worked
-solutions. Model questions: Rocket SSC mathematics question bank (27,640 questions,
+Practice bank: Rocket Math practice set (50,445 questions, 20 chapters), with worked
+solutions. Model questions: Rocket SSC mathematics question bank (27,083 questions,
 16 chapters). Formula sheet: standard school-level results, written out for the CSAT. Typefaces: Newsreader and Inter, SIL Open Font License 1.1.
 
 Personal study project, **not affiliated with UPSC**. Progress is stored in your browser
