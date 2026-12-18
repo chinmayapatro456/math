@@ -268,14 +268,27 @@
 
 .math-layout {
   display: grid;
+  /* minmax(0, …) so a wide child (a formula block, a long chip) cannot push
+     the whole column past the viewport on a phone */
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--space-6);
   align-items: start;
+}
+
+.math-body {
+  min-width: 0;
 }
 
 @media (min-width: 960px) {
   .math-layout {
     grid-template-columns: 246px minmax(0, 1fr);
   }
+}
+
+.topic,
+.topic-cards,
+.fc {
+  min-width: 0;
 }
 
 .math-rail {
