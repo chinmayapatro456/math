@@ -443,6 +443,64 @@ body {
   overflow: visible;
 }
 
+/* The door back to the main study desk. It sits with the theme toggle rather
+   than with the section links, because it leaves this site altogether and
+   lands on chinmayapatro456.github.io/ias/. Same box as the toggle, with room
+   for a word on desktop; on a phone the arrow carries it alone and the
+   aria-label carries the meaning. */
+.nav-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 40px;
+  padding: 0.4rem 0.85rem 0.4rem 0.7rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  background: var(--bg-card);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  letter-spacing: -0.006em;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    color var(--dur-fast) var(--ease-out);
+}
+
+.nav-home:hover {
+  background: var(--accent-soft);
+  border-color: var(--border-warm);
+  color: var(--accent-ink);
+}
+
+.nav-home:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.nav-home-ico {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+
+@media (max-width: 767px) {
+  .site-nav .nav-home {
+    width: 40px;
+    min-height: 40px;
+    padding: 0;
+    flex-shrink: 0;
+  }
+
+  .site-nav .nav-home-label {
+    display: none;
+  }
+}
+
 .nav-links {
   display: none;
   align-items: center;
