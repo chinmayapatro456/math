@@ -319,12 +319,9 @@
       '<span class="tag tag--sky">' + esc(chapterName(q.ch)) + '</span>' +
       '<span class="tag">Q' + esc(q.pos != null ? q.pos + 1 : q.n) + '</span>' +
       '<span class="tag tag--' + (q.d === 'hard' ? 'danger' : q.d === 'easy' ? 'success' : 'accent') + '">' +
-        esc(q.d.charAt(0).toUpperCase() + q.d.slice(1)) + '</span>' +
-      (q.ty ? '<span class="tag">' + esc(q.ty.replace(/^Type \d+ · /, '')) + '</span>' : '');
+        esc(q.d.charAt(0).toUpperCase() + q.d.slice(1)) + '</span>';
 
-    $('q-body').innerHTML =
-      (q.src ? '<p class="q-source">' + esc(q.src) + '</p>' : '') +
-      '<div class="md q-stem">' + md(q.q) + '</div>';
+    $('q-body').innerHTML = '<div class="md q-stem">' + md(q.q) + '</div>';
 
     var revealed = session.instant && chosen != null;
     var html = (q.o || []).map(function (text, idx) {
@@ -634,7 +631,6 @@
               '<span class="tag tag--' + (q.d === 'hard' ? 'danger' : q.d === 'easy' ? 'success' : 'accent') + '">' +
                 esc(q.d.charAt(0).toUpperCase() + q.d.slice(1)) + '</span>' +
             '</div>' +
-            (q.src ? '<p class="q-source">' + esc(q.src) + '</p>' : '') +
             '<div class="md q-stem" style="margin-top:0.5rem">' + md(q.q) + '</div>' +
             '<ul class="review-options">' + opts + '</ul>' +
           '</article>';

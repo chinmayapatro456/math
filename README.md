@@ -77,9 +77,9 @@ Three sources, merged into one chapter-wise set, with exact repeats dropped:
 | 25 | Miscellaneous | Advance | 71 |
 | | **Total** | | **70,380** |
 
-Every question carries its options, the key and the exam it came from. Difficulty is
-`easy`, `medium` or `hard`; the third source arrived without a difficulty, so its questions
-are all `medium`.
+Every question carries its options and the key, and nothing else. Difficulty is `easy`,
+`medium` or `hard`; the third source arrived without a difficulty, so its questions are all
+`medium`.
 
 **Figures.** About 4,241 questions contain a diagram, and those images are hot-linked from
 the source CDN rather than stored here. If those URLs ever expire or block hot-linking, the
@@ -117,8 +117,6 @@ cached in memory for the rest of the visit.
   "pos": 41,
   "n": 3847,
   "d": "medium",
-  "src": "RRB ALP & Tech (Technician) 2026 CBT-1 (06 Mar 2026, Shift 1)",
-  "ty": "Type 7 · Successive Discount",
   "q": "A shopkeeper marks an item 40% above cost and offers two successive discounts...",
   "o": ["...", "...", "...", "..."],
   "a": 1
@@ -128,8 +126,12 @@ cached in memory for the rest of the visit.
 `a` is the zero-based index of the correct option, so `0`–`4` for three to five options.
 `pos` is the question's position inside its chapter (0-based, contiguous) and is what the
 site shows as the question number; `n` is the source file's own running number, kept for
-traceability. `q` is Markdown: bold, italics, lists, tables and images all render. There is
-no solution field.
+traceability. `q` is Markdown: bold, italics, lists, tables and images all render.
+
+A question carries no provenance of its own: no exam name, paper, shift, book or
+difficulty label from the source, and no solution. Exam tags that the sources left inside
+the question text — "(Bank P.O., 2009)", "[CDS, 2016]" — were stripped too, by
+`tools/strip_sources.py`. Sources are credited once, below.
 
 About 80 questions arrived from the first source with fragments of LaTeX still in them — a
 `\ ` where a line break belonged, an `endarray` left behind, an `emptyset`. The build script
@@ -145,6 +147,9 @@ python3 tools/build_merged_bank.py
 
 # 2. the topic-wise Markdown collection added, mapped topic by topic
 python3 tools/add_topicwise_bank.py path/to/Quantitative_Aptitude_Questions_Topicwise.md
+
+# 3. every source reference removed from the questions themselves
+python3 tools/strip_sources.py
 ```
 
 Between them they rewrite `data/manifest.json`, every chunk and the twelve mock papers.
@@ -194,6 +199,7 @@ data/                      the practice bank, as above
 data/math-data.js          window.MATH_DATA — 17 topics, 155 formulas, one example each
 tools/build_merged_bank.py the first merge: model bank into the practice chapters
 tools/add_topicwise_bank.py the second merge: a Markdown collection, topic by topic
+tools/strip_sources.py     removes exam names, papers and type labels from the questions
 tools/build_formulas.py    regenerates data/math-data.js from formula_additions.py
 ```
 
