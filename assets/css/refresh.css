@@ -698,6 +698,7 @@ body.is-results .section {
    -------------------------------------------------------------------------- */
 
 .lobby-lower {
+  margin-top: var(--space-8);
   gap: var(--space-4);
   align-items: start;
 }
