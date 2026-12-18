@@ -27,6 +27,9 @@ EXAMS = (
 
 # (NAME, YEAR) in either bracket style, where NAME is an exam or a paper.
 NAMED = re.compile(r'[\(\[]\s*[A-Z][A-Za-z.&\s]{1,28},\s*(?:19|20)\d{2}\s*[\)\]]')
+# A citation always ends with ", YEAR" — that is the shape to trust, whatever
+# the exam is called: "[DMRC- Customer Relationship Assistant (CRA) Exam, 2016]".
+CITATION = re.compile(r'[\(\[]\s*[^()\[\]]{1,90}?,\s*(?:19|20)\d{2}\s*[\)\]]')
 # A known exam token followed by a year, with or without a comma.
 KNOWN = re.compile(r'[\(\[]\s*(?:' + EXAMS + r')[^()\[\]]{0,45}?(?:19|20)\d{2}[^()\[\]]{0,20}[\)\]]',
                    re.I)
@@ -34,7 +37,7 @@ KNOWN = re.compile(r'[\(\[]\s*(?:' + EXAMS + r')[^()\[\]]{0,45}?(?:19|20)\d{2}[^
 
 def clean(stem):
     text = str(stem or '')
-    for pattern in (NAMED, KNOWN):
+    for pattern in (NAMED, CITATION, KNOWN):
         text = pattern.sub(' ', text)
     text = re.sub(r'[ \t]{2,}', ' ', text)
     text = re.sub(r'[ \t]+\n', '\n', text)

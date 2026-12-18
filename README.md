@@ -3,7 +3,7 @@
 A fast, distraction-free website for practising the mathematics and data-interpretation
 half of the UPSC CSAT (Paper II). Two pages, one design:
 
-- **Practice (`/`)** — **70,380 questions in 25 chapters**, with the answer key and no
+- **Practice (`/`)** — **67,915 questions in 25 chapters**, with the answer key and no
   worked solutions, taken as chapter drills, mixed sets, or a timed 80-question mock.
 - **Formulas (`/formulas/`)** — 155 quantitative-aptitude formulas in 17 topics, each with
   a worked example, with a topic rail, search, copy buttons and a printable sheet.
@@ -46,36 +46,37 @@ Three sources, merged into one chapter-wise set, with exact repeats dropped:
 | Rocket Math practice set | 50,445 |
 | Rocket SSC mathematics bank | 27,083 |
 | Topic-wise quantitative-aptitude collection (R.S. Aggarwal, RRB NTPC, CAT, SSC, Wiley) | 10,790 |
-| **Unique after de-duplication** | **70,380** |
+| Campus-interview volumes I & II (Dinesh Khattar) | 3,985 |
+| **Unique after the duplicate audit** | **67,915** |
 
 | # | Chapter | Category | Questions |
 | ---: | :--- | :--- | ---: |
-| 1 | Number System | Arithmetic | 5,426 |
-| 2 | LCM and HCF | Arithmetic | 608 |
-| 3 | Simplification, Decimals & Surds | Arithmetic | 6,366 |
-| 4 | Percentage | Arithmetic | 3,206 |
-| 5 | Profit, Loss & Discount | Arithmetic | 6,924 |
-| 6 | Simple & Compound Interest | Arithmetic | 3,882 |
-| 7 | Ratio and Proportion | Arithmetic | 3,932 |
-| 8 | Partnership & Ages | Arithmetic | 2,339 |
-| 9 | Average | Arithmetic | 2,579 |
-| 10 | Time, Work & Pipes-Cisterns | Arithmetic | 4,262 |
-| 11 | Time, Speed & Distance, Trains & Boats | Arithmetic | 4,133 |
-| 12 | Mixture & Alligation | Arithmetic | 734 |
-| 13 | Algebra & Polynomials | Advance | 4,205 |
-| 14 | Geometry (Triangles & Circles) | Advance | 4,155 |
-| 15 | Mensuration 2D (Area & Perimeter) | Advance | 4,595 |
-| 16 | Mensuration 3D (Surface Area & Volume) | Advance | 2,396 |
-| 17 | Trigonometry & Identities | Advance | 3,412 |
-| 18 | Heights and Distances | Advance | 287 |
-| 19 | Coordinate Geometry | Advance | 192 |
-| 20 | Statistics & Data Interpretation | Advance | 5,719 |
-| 21 | Logarithms & Functions | Advance | 243 |
-| 22 | Progressions & Series | Advance | 173 |
-| 23 | Permutation, Combination & Probability | Advance | 457 |
-| 24 | Clocks & Calendars | Arithmetic | 84 |
-| 25 | Miscellaneous | Advance | 71 |
-| | **Total** | | **70,380** |
+| 1 | Number System | Arithmetic | 5,454 |
+| 2 | LCM and HCF | Arithmetic | 539 |
+| 3 | Simplification, Decimals & Surds | Arithmetic | 5,662 |
+| 4 | Percentage | Arithmetic | 3,161 |
+| 5 | Profit, Loss & Discount | Arithmetic | 6,763 |
+| 6 | Simple & Compound Interest | Arithmetic | 3,781 |
+| 7 | Ratio and Proportion | Arithmetic | 3,471 |
+| 8 | Partnership & Ages | Arithmetic | 2,452 |
+| 9 | Average | Arithmetic | 2,516 |
+| 10 | Time, Work & Pipes-Cisterns | Arithmetic | 4,081 |
+| 11 | Time, Speed & Distance, Trains & Boats | Arithmetic | 4,163 |
+| 12 | Mixture & Alligation | Arithmetic | 693 |
+| 13 | Algebra & Polynomials | Advance | 3,887 |
+| 14 | Geometry (Triangles & Circles) | Advance | 4,114 |
+| 15 | Mensuration 2D (Area & Perimeter) | Advance | 4,580 |
+| 16 | Mensuration 3D (Surface Area & Volume) | Advance | 2,077 |
+| 17 | Trigonometry & Identities | Advance | 2,978 |
+| 18 | Heights and Distances | Advance | 334 |
+| 19 | Coordinate Geometry | Advance | 208 |
+| 20 | Statistics & Data Interpretation | Advance | 5,252 |
+| 21 | Logarithms & Functions | Advance | 331 |
+| 22 | Progressions & Series | Advance | 490 |
+| 23 | Permutation, Combination & Probability | Advance | 727 |
+| 24 | Clocks & Calendars | Arithmetic | 131 |
+| 25 | Miscellaneous | Advance | 70 |
+| | **Total** | | **67,915** |
 
 Every question carries its options and the key, and nothing else. Difficulty is `easy`,
 `medium` or `hard`; the third source arrived without a difficulty, so its questions are all
@@ -88,7 +89,7 @@ renderer takes any `![alt](url)` and shows it on a white plate.
 
 ## How the data loads
 
-70,380 questions is a lot to hand a phone that wanted twenty, so the bank is split and
+67,915 questions is a lot to hand a phone that wanted twenty, so the bank is split and
 fetched on demand:
 
 ```
@@ -97,7 +98,7 @@ data/
 ├── q/
 │   ├── c1-1.json        # 250 questions, chapter 1, positions 1–250
 │   ├── c1-2.json
-│   └── ...              # 292 chunks in all
+│   └── ...              # 284 chunks in all
 └── mocks/
     ├── index.json
     └── mock-1.json      # a pre-sampled 80-question paper
@@ -148,8 +149,15 @@ python3 tools/build_merged_bank.py
 # 2. the topic-wise Markdown collection added, mapped topic by topic
 python3 tools/add_topicwise_bank.py path/to/Quantitative_Aptitude_Questions_Topicwise.md
 
+# 2b. the campus-interview volumes, chapter by chapter
+python3 tools/add_volume_bank.py path/to/quantitative_aptitude_vol_i_and_ii.md
+
 # 3. every source reference removed from the questions themselves
 python3 tools/strip_sources.py
+
+# 4. the duplicate audit over the whole bank (report first, then apply)
+python3 tools/audit_duplicates.py
+python3 tools/audit_duplicates.py --apply
 ```
 
 Between them they rewrite `data/manifest.json`, every chunk and the twelve mock papers.
@@ -199,15 +207,17 @@ data/                      the practice bank, as above
 data/math-data.js          window.MATH_DATA — 17 topics, 155 formulas, one example each
 tools/build_merged_bank.py the first merge: model bank into the practice chapters
 tools/add_topicwise_bank.py the second merge: a Markdown collection, topic by topic
+tools/add_volume_bank.py   the third merge: the campus-interview volumes I & II
 tools/strip_sources.py     removes exam names, papers and type labels from the questions
+tools/audit_duplicates.py  re-audits the whole bank for exact and near duplicates
 tools/build_formulas.py    regenerates data/math-data.js from formula_additions.py
 ```
 
 ## Credits
 
 Practice bank: Rocket Math practice set (50,445), Rocket SSC mathematics question bank
-(27,083) and a topic-wise quantitative-aptitude collection (10,790) — merged, de-duplicated
-and reduced to stems, options and keys. Formula sheet: standard school-level results,
+(27,083), a topic-wise quantitative-aptitude collection (10,790) and the campus-interview
+volumes I & II (3,985) — merged, de-duplicated and reduced to stems, options and keys. Formula sheet: standard school-level results,
 written out for the CSAT. Typefaces: Newsreader and Inter, SIL Open Font License 1.1.
 
 Personal study project, **not affiliated with UPSC**. Progress is stored in your browser
